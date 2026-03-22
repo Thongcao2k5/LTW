@@ -1,26 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-<<<<<<< HEAD
-=======
 using DALTW.Data.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 using System.Linq;
->>>>>>> tai
 
 namespace DALTW.Controllers
 {
     public class BlogController : Controller
     {
-<<<<<<< HEAD
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-        public IActionResult Detail(string slug)
-        {
-            return View();
-=======
         private readonly DALTWDbContext _context;
 
         public BlogController(DALTWDbContext context)
@@ -83,7 +70,6 @@ namespace DALTW.Controllers
             await _context.SaveChangesAsync();
 
             return View(blog);
->>>>>>> tai
         }
     }
 }

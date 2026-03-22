@@ -30,15 +30,7 @@ builder.Services.AddAutoMapper(typeof(MappingProfile));
 
 // Register DbContext
 builder.Services.AddDbContext<DALTWDbContext>(options =>
-<<<<<<< HEAD
-{
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-    // Tắt cảnh báo về Model thay đổi để tránh dừng chương trình
-    options.ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
-});
-=======
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
->>>>>>> tai
 
 // Configure Identity
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options => {
@@ -61,8 +53,6 @@ builder.Services.AddScoped<IFileService, FileService>();
 
 var app = builder.Build();
 
-<<<<<<< HEAD
-=======
 // Seed Data
 using (var scope = app.Services.CreateScope())
 {
@@ -76,7 +66,6 @@ using (var scope = app.Services.CreateScope())
     await DbSeeder.SeedAsync(context, userManager, roleManager);
 }
 
->>>>>>> tai
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -87,7 +76,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-    
+
 app.UseAuthentication();
 app.UseAuthorization();
 

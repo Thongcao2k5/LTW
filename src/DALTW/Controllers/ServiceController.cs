@@ -1,25 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
-<<<<<<< HEAD
-=======
 using DALTW.Data.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
->>>>>>> tai
 
 namespace DALTW.Controllers
 {
     public class ServiceController : Controller
     {
-<<<<<<< HEAD
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-        public IActionResult Detail(string slug)
-        {
-            return View();
-=======
         private readonly DALTWDbContext _context;
 
         public ServiceController(DALTWDbContext context)
@@ -84,7 +71,6 @@ namespace DALTW.Controllers
             var service = _context.Services.FirstOrDefault(s => s.ServiceId == id);
             if (service == null) return NotFound();
             return View(service);
->>>>>>> tai
         }
 
         public IActionResult Booking()

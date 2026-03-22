@@ -6,11 +6,6 @@
 
 @section Styles {
     <style>
-<<<<<<< HEAD
-      .order-code { font-weight: 700; color: #E60023; font-size: 0.9rem; text-decoration: none; }
-      .order-code:hover { text-decoration: underline; }
-      .badge-status { min-width: 100px; padding: 0.5em 0.75em; }
-=======
       .order-code { font-weight: 700; color: #E60023; font-size: 0.9rem; }
       .badge-status { min-width: 100px; padding: 0.5em 0.75em; }
       .bg-label-waiting { background-color: #fff2d6 !important; color: #ffab00 !important; }
@@ -18,84 +13,40 @@
       .bg-label-shipping { background-color: #e1faff !important; color: #03c3ec !important; }
       .bg-label-completed { background-color: #e8fadf !important; color: #71dd37 !important; }
       .bg-label-cancelled { background-color: #ffe5e5 !important; color: #ff3e1d !important; }
->>>>>>> tai
     </style>
 }
 
 <!-- Header Actions -->
 <div class="d-flex justify-content-between align-items-center mb-4">
-<<<<<<< HEAD
-    <h4 class="fw-bold m-0 text-uppercase text-primary">Danh sách Đơn hàng</h4>
-    <div class="d-flex gap-2">
-        <button class="btn btn-outline-danger d-none" id="btnBulkDelete" onclick="handleBulkDelete()">
-            <i class="bx bx-trash me-1"></i>Xóa đã chọn (<span id="selectedCount">0</span>)
-        </button>
-        <button class="btn btn-outline-success" onclick="exportToExcel()">
-=======
     <h4 class="fw-bold m-0 text-uppercase">Danh sách Đơn hàng</h4>
     <div class="d-flex gap-2">
         <button class="btn btn-outline-danger d-none" id="btnBulkDelete">
             <i class="bx bx-trash me-1"></i>Xóa đã chọn (<span id="selectedCount">0</span>)
         </button>
         <button class="btn btn-outline-success">
->>>>>>> tai
             <i class="bx bx-export me-1"></i>Xuất Excel
         </button>
     </div>
 </div>
 
 <!-- Table -->
-<<<<<<< HEAD
-<div class="card overflow-hidden border-0 shadow-sm rounded-3">
-    <div class="table-responsive text-nowrap">
-        <table class="table table-hover m-0" id="orderTable">
-=======
 <div class="card overflow-hidden border-0 shadow-sm">
     <div class="table-responsive text-nowrap">
         <table class="table table-hover m-0">
->>>>>>> tai
             <thead class="table-light">
                 <tr>
                     <th style="width: 40px"><input class="form-check-input" type="checkbox" id="checkAll"></th>
                     <th>Mã đơn</th>
                     <th>Khách hàng</th>
-<<<<<<< HEAD
-                    <th class="text-center">Ngày đặt</th>
-                    <th class="text-end">Tổng tiền</th>
-                    <th class="text-center">Trạng thái</th>
-                    <th class="text-center">Thao tác</th>
-=======
                     <th>Ngày đặt</th>
                     <th>Tổng tiền</th>
                     <th>Trạng thái</th>
                     <th class="text-center">Hành động</th>
->>>>>>> tai
                 </tr>
             </thead>
             <tbody>
                 @foreach (var item in Model)
                 {
-<<<<<<< HEAD
-                    <tr id="order-row-@item.OrderId">
-                        <td><input class="form-check-input row-checkbox" type="checkbox" value="@item.OrderId"></td>
-                        <td>
-                            <a asp-action="Details" asp-route-id="@item.OrderId" class="order-code">#@item.OrderCode</a>
-                        </td>
-                        <td>
-                            <div class="fw-bold text-dark">@(item.Customer?.FullName ?? "Khách lẻ")</div>
-                            <small class="text-muted"><i class='bx bx-phone me-1'></i>@(item.Customer?.Phone ?? "N/A")</small>
-                        </td>
-                        <td class="text-center">@item.OrderDate.ToString("dd/MM/yyyy")</td>
-                        <td class="fw-bold text-danger text-end">@item.TotalAmount.ToString("N0")đ</td>
-                        <td class="text-center">
-                            @{
-                                var statusClass = item.Status switch {
-                                    "Pending" => "bg-label-warning",
-                                    "Confirmed" => "bg-label-primary",
-                                    "Shipping" => "bg-label-info",
-                                    "Completed" => "bg-label-success",
-                                    "Cancelled" => "bg-label-danger",
-=======
                     <tr>
                         <td><input class="form-check-input row-checkbox" type="checkbox" value="@item.OrderId"></td>
                         <td><span class="order-code">#@item.OrderCode</span></td>
@@ -113,7 +64,6 @@
                                     "Shipping" => "bg-label-shipping",
                                     "Completed" => "bg-label-completed",
                                     "Cancelled" => "bg-label-cancelled",
->>>>>>> tai
                                     _ => "bg-label-secondary"
                                 };
                                 var statusText = item.Status switch {
@@ -125,21 +75,11 @@
                                     _ => item.Status
                                 };
                             }
-<<<<<<< HEAD
-                            <span class="badge @statusClass badge-status rounded-pill">@statusText</span>
-                        </td>
-                        <td class="text-center">
-                            <div class="d-flex justify-content-center gap-1">
-                                <a asp-action="Details" asp-route-id="@item.OrderId" class="btn btn-sm btn-icon btn-label-info" title="Xem chi tiết"><i class="bx bx-show"></i></a>
-                                <button class="btn btn-sm btn-icon btn-label-primary" title="Cập nhật trạng thái" onclick="openStatusModal(@item.OrderId, '@item.OrderCode', '@item.Status')"><i class="bx bx-edit-alt"></i></button>
-                            </div>
-=======
                             <span class="badge @statusClass badge-status">@statusText</span>
                         </td>
                         <td class="text-center">
                             <a asp-action="Details" asp-route-id="@item.OrderId" class="btn btn-sm btn-icon text-info" title="Xem chi tiết"><i class="bx bx-show"></i></a>
                             <button class="btn btn-sm btn-icon text-primary" title="Cập nhật trạng thái" onclick="openStatusModal(@item.OrderId, '@item.OrderCode', '@item.Status')"><i class="bx bx-edit-alt"></i></button>
->>>>>>> tai
                         </td>
                     </tr>
                 }
@@ -151,37 +91,13 @@
 <!-- Modal: Cập nhật trạng thái -->
 <div class="modal fade" id="statusModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
-<<<<<<< HEAD
-        <div class="modal-content shadow-lg border-0 rounded-4">
-=======
         <div class="modal-content shadow-lg border-0">
->>>>>>> tai
             <div class="modal-header border-bottom p-4">
                 <h5 class="modal-title fw-bold">Cập nhật đơn hàng</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4">
                 <input type="hidden" id="orderIdInp">
-<<<<<<< HEAD
-                <div class="mb-3 text-center">
-                    <label class="form-label fw-bold small text-uppercase d-block mb-1">Mã đơn</label>
-                    <span id="orderCodeLabel" class="h5 fw-bold text-primary"></span>
-                </div>
-                <div>
-                    <label class="form-label fw-bold small text-uppercase">Trạng thái mới</label>
-                    <select id="statusSelect" class="form-select border-primary shadow-none">
-                        <option value="Pending">Chờ xử lý</option>
-                        <option value="Confirmed">Đã xác nhận</option>
-                        <option value="Shipping">Đang giao hàng</option>
-                        <option value="Completed">Giao thành công</option>
-                        <option value="Cancelled">Đã hủy đơn</option>
-                    </select>
-                </div>
-            </div>
-            <div class="modal-footer border-top p-3 px-4 bg-light-subtle rounded-bottom-4">
-                <button class="btn btn-outline-secondary px-4 rounded-pill" data-bs-dismiss="modal">Hủy</button>
-                <button class="btn btn-primary px-4 rounded-pill" id="btnSaveStatus" onclick="handleSaveStatus()">Cập nhật ngay</button>
-=======
                 <div class="mb-3">
                     <label class="form-label fw-bold small text-uppercase">Mã đơn hàng</label>
                     <input type="text" id="orderCodeInp" class="form-control bg-light" readonly>
@@ -200,69 +116,18 @@
             <div class="modal-footer border-top p-3 px-4">
                 <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Hủy</button>
                 <button class="btn btn-primary px-4" id="btnSaveStatus" onclick="handleSaveStatus()">Lưu thay đổi</button>
->>>>>>> tai
             </div>
         </div>
     </div>
 </div>
 
 @section Scripts {
-<<<<<<< HEAD
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script>
-        const statusModal = new bootstrap.Modal(document.getElementById('statusModal'));
-
-        $(document).ready(function() {
-            $('#checkAll').on('change', function() {
-                $('.row-checkbox').prop('checked', $(this).is(':checked'));
-                updateBulkDeleteButton();
-            });
-
-            $(document).on('change', '.row-checkbox', function() {
-                updateBulkDeleteButton();
-            });
-        });
-
-        function updateBulkDeleteButton() {
-            const selectedCount = $('.row-checkbox:checked').length;
-            $('#selectedCount').text(selectedCount);
-            if (selectedCount > 0) $('#btnBulkDelete').removeClass('d-none');
-            else $('#btnBulkDelete').addClass('d-none');
-        }
-
-        function handleBulkDelete() {
-            const ids = [];
-            $('.row-checkbox:checked').each(function() { ids.push($(this).val()); });
-
-            DS.confirm({
-                title: 'Xác nhận xóa hàng loạt',
-                message: `Bạn có chắc muốn xóa <strong>${ids.length}</strong> đơn hàng này?`,
-                onConfirm: function() {
-                    showLoader();
-                    $.post('/Admin/Order/BulkDelete', { ids: ids }, function(res) {
-                        hideLoader();
-                        if (res.success) {
-                            DS.showToast('Xóa các đơn hàng thành công!', 'success');
-                            location.reload();
-                        } else {
-                            DS.showToast(res.message, 'error');
-                        }
-                    });
-                }
-            });
-        }
-
-        function openStatusModal(id, code, currentStatus) {
-            $('#orderIdInp').val(id);
-            $('#orderCodeLabel').text('#' + code);
-=======
     <script>
         const statusModal = new bootstrap.Modal(document.getElementById('statusModal'));
 
         function openStatusModal(id, code, currentStatus) {
             $('#orderIdInp').val(id);
             $('#orderCodeInp').val('#' + code);
->>>>>>> tai
             $('#statusSelect').val(currentStatus);
             statusModal.show();
         }
@@ -275,23 +140,6 @@
             $.post('/Admin/Order/UpdateStatus', { id: id, status: status }, function(res) {
                 hideLoader();
                 if (res.success) {
-<<<<<<< HEAD
-                    DS.showToast('Cập nhật trạng thái thành công', 'success');
-                    location.reload();
-                } else {
-                    DS.showToast('Có lỗi xảy ra', 'error');
-                }
-            });
-        }
-
-        function exportToExcel() {
-            const table = document.getElementById("orderTable");
-            const wb = XLSX.utils.table_to_book(table, { sheet: "Orders" });
-            XLSX.writeFile(wb, `Danh_Sach_Don_Hang.xlsx`);
-        }
-    </script>
-}
-=======
                     UI.toast('Cập nhật trạng thái thành công', 'success');
                     location.reload();
                 } else {
@@ -301,4 +149,3 @@
         }
     </script>
 }
->>>>>>> tai

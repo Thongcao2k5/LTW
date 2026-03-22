@@ -1,10 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DALTW.Data.Data;
-<<<<<<< HEAD
-using System.Collections.Generic;
-=======
->>>>>>> tai
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -31,33 +27,23 @@ namespace DALTW.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> ToggleStatus(int id)
+        public async Task<IActionResult> Approve(int id)
         {
             var review = await _context.ProductReviews.FindAsync(id);
             if (review == null) return Json(new { success = false });
 
-            review.IsApproved = !review.IsApproved;
+            review.IsApproved = true;
             await _context.SaveChangesAsync();
             return Json(new { success = true });
         }
 
         [HttpPost]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> Hide(int id)
         {
             var review = await _context.ProductReviews.FindAsync(id);
             if (review == null) return Json(new { success = false });
 
-            _context.ProductReviews.Remove(review);
-            await _context.SaveChangesAsync();
-            return Json(new { success = true });
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> BulkDelete(List<int> ids)
-        {
-            if (ids == null || !ids.Any()) return Json(new { success = false });
-            var reviews = await _context.ProductReviews.Where(r => ids.Contains(r.ReviewId)).ToListAsync();
-            _context.ProductReviews.RemoveRange(reviews);
+            review.IsApproved = false;
             await _context.SaveChangesAsync();
             return Json(new { success = true });
         }

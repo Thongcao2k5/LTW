@@ -1,22 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
-<<<<<<< HEAD
-=======
 using Microsoft.EntityFrameworkCore;
 using DALTW.Data.Data;
 using System.Linq;
 using System.Threading.Tasks;
->>>>>>> tai
 
 namespace DALTW.Areas.Admin.Controllers
 {
     [Area("Admin")]
     public class HomeController : Controller
     {
-<<<<<<< HEAD
-        public IActionResult Index()
-        {
-            return RedirectToAction("Index", "Dashboard");
-=======
         private readonly DALTWDbContext _context;
 
         public HomeController(DALTWDbContext context)
@@ -40,7 +32,6 @@ namespace DALTW.Areas.Admin.Controllers
                 .ToListAsync();
 
             return View(recentOrders);
->>>>>>> tai
         }
     }
 }

@@ -8,115 +8,6 @@
 @section Styles {
     <style>
         .product-img-admin { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 1px solid #eee; transition: 0.3s; }
-<<<<<<< HEAD
-        .product-name-admin { font-weight: 600; color: #333; max-width: 280px; white-space: normal; line-height: 1.4; display: block; }
-        .status-badge { font-size: 0.7rem; padding: 0.35em 0.8em; border-radius: 50rem; }
-        .table > :not(caption) > * > * { padding: 1rem 0.5rem; vertical-align: middle; }
-        .d-none-column { display: none !important; }
-    </style>
-}
-
-<div class="container-xxl flex-grow-1 container-p-y">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="fw-bold m-0 text-uppercase text-primary">Danh sách Sản phẩm</h4>
-        <div class="d-flex gap-2">
-            <button class="btn btn-outline-danger d-none" id="btnBulkDelete" onclick="handleBulkDelete()">
-                <i class="bx bx-trash me-1"></i>Xóa đã chọn (<span id="selectedCount">0</span>)
-            </button>
-            <div class="btn-group">
-                <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
-                    <i class="bx bx-columns me-1"></i> Hiển thị
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end p-3" id="columnToggleMenu">
-                    <li><div class="form-check mb-2"><input class="form-check-input col-toggle" type="checkbox" value="col-img" id="t-img" checked><label class="form-check-label" for="t-img">Ảnh</label></div></li>
-                    <li><div class="form-check mb-2"><input class="form-check-input col-toggle" type="checkbox" value="col-brand" id="t-brand" checked><label class="form-check-label" for="t-brand">Thương hiệu</label></div></li>
-                    <li><div class="form-check mb-2"><input class="form-check-input col-toggle" type="checkbox" value="col-category" id="t-category" checked><label class="form-check-label" for="t-category">Danh mục</label></div></li>
-                </ul>
-            </div>
-            <button class="btn btn-outline-success" onclick="exportToExcel()"><i class="bx bx-export me-1"></i> Xuất Excel</button>
-            <a asp-action="Create" class="btn btn-primary px-4"><i class="bx bx-plus me-1"></i> Thêm mới</a>
-        </div>
-    </div>
-
-    <!-- Filter Bar -->
-    <div class="card mb-4 shadow-sm border-0 rounded-3">
-        <div class="card-body">
-            <form id="filterForm" class="row g-3" method="get">
-                <div class="col-lg-3">
-                    <label class="filter-label">Tìm kiếm</label>
-                    <input type="text" name="searchTerm" class="form-control" placeholder="Tên hoặc SKU..." value="@ViewBag.SearchTerm">
-                </div>
-                <div class="col-lg-3">
-                    <label class="filter-label">Danh mục</label>
-                    <select class="form-select" name="categoryId">
-                        <option value="">Tất cả danh mục</option>
-                        @foreach (var cat in (IEnumerable<DALTW.Data.Models.Category>)ViewBag.Categories) { <option value="@cat.CategoryId" selected="@(ViewBag.SelectedCategory == cat.CategoryId)">@cat.CategoryName</option> }
-                    </select>
-                </div>
-                <div class="col-lg-2">
-                    <label class="filter-label">Thương hiệu</label>
-                    <select class="form-select" name="brandId">
-                        <option value="">Tất cả thương hiệu</option>
-                        @foreach (var brand in (IEnumerable<DALTW.Data.Models.Brand>)ViewBag.Brands) { <option value="@brand.BrandId" selected="@(ViewBag.SelectedBrand == brand.BrandId)">@brand.BrandName</option> }
-                    </select>
-                </div>
-                <div class="col-lg-2">
-                    <label class="filter-label">Trạng thái</label>
-                    <select class="form-select" name="isActive">
-                        <option value="">Tất cả</option>
-                        <option value="true" selected="@(ViewBag.SelectedStatus == true)">Đang bán</option>
-                        <option value="false" selected="@(ViewBag.SelectedStatus == false)">Tạm ẩn</option>
-                    </select>
-                </div>
-                <div class="col-lg-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary w-100"><i class="bx bx-filter-alt me-1"></i> Lọc</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Table -->
-    <div class="card shadow-sm border-0 overflow-hidden rounded-3">
-        <div class="table-responsive text-nowrap">
-            <table class="table table-hover m-0" id="productTable">
-                <thead class="table-light">
-                    <tr>
-                        <th style="width: 40px"><input class="form-check-input" type="checkbox" id="checkAll"></th>
-                        <th class="col-img">Ảnh</th>
-                        <th>Thông tin sản phẩm</th>
-                        <th class="col-brand">Thương hiệu</th>
-                        <th class="col-category">Danh mục</th>
-                        <th class="text-center">Trạng thái</th>
-                        <th class="text-center">Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
-                        <tr id="product-row-@item.ProductId">
-                            <td><input class="form-check-input row-checkbox" type="checkbox" value="@item.ProductId"></td>
-                            <td class="col-img">
-                                <img src="@(item.Images?.OrderBy(i => i.DisplayOrder).FirstOrDefault()?.ImageUrl ?? "/assets/img/elements/no-image.png")" class="product-img-admin shadow-sm">
-                            </td>
-                            <td>
-                                <a asp-action="Edit" asp-route-id="@item.ProductId" class="product-name-admin">@item.ProductName</a>
-                                <div class="d-flex align-items-center gap-2 mt-1">
-                                    <small class="text-muted"><i class="bx bx-barcode me-1"></i>@(item.Variants?.FirstOrDefault()?.SKU ?? "Chưa có SKU")</small>
-                                    <span class="text-muted">|</span>
-                                    <small class="fw-bold text-danger">@item.Variants?.FirstOrDefault()?.Price.ToString("N0")đ</small>
-                                </div>
-                            </td>
-                            <td class="col-brand"><span class="badge bg-label-secondary">@(item.Brand?.BrandName ?? "Khác")</span></td>
-                            <td class="col-category">@(item.Category?.CategoryName ?? "---")</td>
-                            <td class="text-center">
-                                @if (item.IsActive) { <span class="badge bg-label-success status-badge"><i class="bx bx-check-circle me-1"></i>Đang bán</span> }
-                                else { <span class="badge bg-label-secondary status-badge"><i class="bx bx-hide me-1"></i>Tạm ẩn</span> }
-                            </td>
-                            <td class="text-center">
-                                <div class="d-flex justify-content-center gap-1">
-                                    <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-icon btn-label-primary" title="Sửa"><i class="bx bx-edit-alt"></i></a>
-                                    <button class="btn btn-sm btn-icon btn-label-danger" onclick="deleteProduct(@item.ProductId, '@item.ProductName')" title="Xóa"><i class="bx bx-trash"></i></button>
-=======
         .product-img-admin:hover { transform: scale(1.1); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
         .product-name-admin { font-weight: 600; color: #333; max-width: 280px; white-space: normal; line-height: 1.4; display: block; }
         .status-badge { font-size: 0.7rem; padding: 0.35em 0.8em; border-radius: 50rem; }
@@ -219,26 +110,10 @@
                                 <div class="d-flex justify-content-center gap-1">
                                     <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-icon btn-outline-primary" title="Chỉnh sửa"><i class="bx bx-edit-alt"></i></a>
                                     <button class="btn btn-sm btn-icon btn-outline-danger" onclick="confirmDelete(@item.ProductId, '@item.ProductName')" title="Xóa"><i class="bx bx-trash"></i></button>
->>>>>>> tai
                                 </div>
                             </td>
                         </tr>
                     }
-<<<<<<< HEAD
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            // Check All
-            $('#checkAll').on('change', function() {
-                $('.row-checkbox').prop('checked', $(this).is(':checked'));
-=======
                 }
                 else
                 {
@@ -279,76 +154,11 @@
 
             $('#checkAll').on('change', function() {
                 $('.row-checkbox').prop('checked', $(this).prop('checked'));
->>>>>>> tai
                 updateBulkDeleteButton();
             });
 
             $(document).on('change', '.row-checkbox', function() {
                 updateBulkDeleteButton();
-<<<<<<< HEAD
-            });
-
-            $('.col-toggle').on('change', function() {
-                const colClass = $(this).val();
-                if ($(this).is(':checked')) $(`.${colClass}`).removeClass('d-none-column');
-                else $(`.${colClass}`).addClass('d-none-column');
-            });
-        });
-
-        function updateBulkDeleteButton() {
-            const selectedCount = $('.row-checkbox:checked').length;
-            $('#selectedCount').text(selectedCount);
-            if (selectedCount > 0) $('#btnBulkDelete').removeClass('d-none');
-            else $('#btnBulkDelete').addClass('d-none');
-        }
-
-        function handleBulkDelete() {
-            const ids = [];
-            $('.row-checkbox:checked').each(function() { ids.push($(this).val()); });
-
-            DS.confirm({
-                title: 'Xóa hàng loạt',
-                message: `Bạn có chắc chắn muốn xóa <strong>${ids.length}</strong> sản phẩm đã chọn?`,
-                onConfirm: function() {
-                    showLoader();
-                    $.post('/Admin/Product/BulkDelete', { ids: ids }, function(res) {
-                        hideLoader();
-                        if (res.success) {
-                            DS.showToast(`Đã xóa ${ids.length} sản phẩm thành công!`, 'success');
-                            location.reload();
-                        } else {
-                            DS.showToast(res.message || 'Có lỗi xảy ra', 'error');
-                        }
-                    });
-                }
-            });
-        }
-
-        function deleteProduct(id, name) {
-            DS.confirm({
-                title: 'Xác nhận xóa',
-                message: `Bạn có chắc chắn muốn xóa sản phẩm "<strong>${name}</strong>"?`,
-                onConfirm: function() {
-                    showLoader();
-                    $.post('/Admin/Product/Delete', { id: id }, function(res) {
-                        hideLoader();
-                        if (res.success) {
-                            DS.showToast('Xóa sản phẩm thành công', 'success');
-                            $(`#product-row-${id}`).fadeOut(500, function() { $(this).remove(); });
-                        } else {
-                            DS.showToast(res.message || 'Lỗi khi xóa', 'error');
-                        }
-                    });
-                }
-            });
-        }
-
-        function exportToExcel() {
-            const table = document.getElementById("productTable");
-            const wb = XLSX.utils.table_to_book(table, { sheet: "Sản phẩm" });
-            XLSX.writeFile(wb, `Danh_Sach_San_Pham.xlsx`);
-        }
-=======
                 // Tự động tắt checkAll nếu có 1 dòng không check
                 if (!$(this).prop('checked')) {
                     $('#checkAll').prop('checked', false);
@@ -421,6 +231,5 @@
                 }
             });
         }
->>>>>>> tai
     </script>
 }

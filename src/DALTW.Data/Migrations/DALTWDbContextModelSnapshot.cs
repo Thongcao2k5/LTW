@@ -22,8 +22,6 @@ namespace DALTW.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-<<<<<<< HEAD
-=======
             modelBuilder.Entity("DALTW.Data.Models.BlogCategory", b =>
                 {
                     b.Property<int>("BlogCategoryId")
@@ -93,7 +91,6 @@ namespace DALTW.Data.Migrations
                     b.ToTable("BlogPosts");
                 });
 
->>>>>>> tai
             modelBuilder.Entity("DALTW.Data.Models.Brand", b =>
                 {
                     b.Property<int>("BrandId")
@@ -171,10 +168,6 @@ namespace DALTW.Data.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("UserId")
-<<<<<<< HEAD
-                        .IsRequired()
-=======
->>>>>>> tai
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("CustomerId");
@@ -229,10 +222,6 @@ namespace DALTW.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("OrderCode")
-<<<<<<< HEAD
-                        .IsRequired()
-=======
->>>>>>> tai
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("nvarchar(max)")
                         .HasComputedColumnSql("('DH'+right('000000'+CONVERT([nvarchar],[OrderId]),(6)))");
@@ -241,10 +230,6 @@ namespace DALTW.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Status")
-<<<<<<< HEAD
-                        .IsRequired()
-=======
->>>>>>> tai
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -488,11 +473,6 @@ namespace DALTW.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ServiceId"));
 
-<<<<<<< HEAD
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-=======
                     b.Property<string>("CategoryName")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -504,7 +484,6 @@ namespace DALTW.Data.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
->>>>>>> tai
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18, 2)");
 
@@ -569,10 +548,6 @@ namespace DALTW.Data.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UnitId"));
 
                     b.Property<string>("Symbol")
-<<<<<<< HEAD
-                        .IsRequired()
-=======
->>>>>>> tai
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
@@ -586,35 +561,6 @@ namespace DALTW.Data.Migrations
                     b.ToTable("Units");
                 });
 
-<<<<<<< HEAD
-            modelBuilder.Entity("DALTW.Data.Models.VariantUnit", b =>
-                {
-                    b.Property<int>("ConversionId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ConversionId"));
-
-                    b.Property<int>("ProductVariantId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("QuantityInBase")
-                        .HasColumnType("decimal(18, 4)");
-
-                    b.Property<int>("UnitId")
-                        .HasColumnType("int");
-
-                    b.HasKey("ConversionId");
-
-                    b.HasIndex("ProductVariantId");
-
-                    b.HasIndex("UnitId");
-
-                    b.ToTable("VariantUnits");
-                });
-
-=======
->>>>>>> tai
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -813,107 +759,6 @@ namespace DALTW.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-<<<<<<< HEAD
-            modelBuilder.Entity("DALTW.Data.Models.Category", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.Category", "ParentCategory")
-                        .WithMany("SubCategories")
-                        .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("ParentCategory");
-                });
-
-            modelBuilder.Entity("DALTW.Data.Models.InventoryTransaction", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.ProductVariant", "ProductVariant")
-                        .WithMany()
-                        .HasForeignKey("ProductVariantId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("ProductVariant");
-                });
-
-            modelBuilder.Entity("DALTW.Data.Models.Order", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.Customer", "Customer")
-                        .WithMany()
-                        .HasForeignKey("CustomerId");
-
-                    b.Navigation("Customer");
-                });
-
-            modelBuilder.Entity("DALTW.Data.Models.OrderItem", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.Order", "Order")
-                        .WithMany("OrderItems")
-                        .HasForeignKey("OrderId");
-
-                    b.HasOne("DALTW.Data.Models.ProductVariant", "ProductVariant")
-                        .WithMany()
-                        .HasForeignKey("ProductVariantId");
-
-                    b.Navigation("Order");
-
-                    b.Navigation("ProductVariant");
-                });
-
-            modelBuilder.Entity("DALTW.Data.Models.Product", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.Brand", "Brand")
-                        .WithMany("Products")
-                        .HasForeignKey("BrandId");
-
-                    b.HasOne("DALTW.Data.Models.Category", "Category")
-                        .WithMany("Products")
-                        .HasForeignKey("CategoryId");
-
-                    b.Navigation("Brand");
-
-                    b.Navigation("Category");
-                });
-
-            modelBuilder.Entity("DALTW.Data.Models.ProductImage", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.Product", "Product")
-                        .WithMany("Images")
-                        .HasForeignKey("ProductId");
-
-                    b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("DALTW.Data.Models.ProductReview", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.Customer", "Customer")
-                        .WithMany()
-                        .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("DALTW.Data.Models.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Customer");
-
-                    b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("DALTW.Data.Models.ProductVariant", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.Unit", "BaseUnit")
-                        .WithMany()
-                        .HasForeignKey("BaseUnitId");
-
-                    b.HasOne("DALTW.Data.Models.Product", "Product")
-                        .WithMany("Variants")
-                        .HasForeignKey("ProductId");
-
-                    b.Navigation("BaseUnit");
-=======
             modelBuilder.Entity("DALTW.Data.Models.BlogPost", b =>
                 {
                     b.HasOne("DALTW.Data.Models.BlogCategory", "Category")
@@ -1007,45 +852,10 @@ namespace DALTW.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Customer");
->>>>>>> tai
 
                     b.Navigation("Product");
                 });
 
-<<<<<<< HEAD
-            modelBuilder.Entity("DALTW.Data.Models.ServiceBooking", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.Customer", "Customer")
-                        .WithMany()
-                        .HasForeignKey("CustomerId");
-
-                    b.HasOne("DALTW.Data.Models.Service", "Service")
-                        .WithMany()
-                        .HasForeignKey("ServiceId");
-
-                    b.Navigation("Customer");
-
-                    b.Navigation("Service");
-                });
-
-            modelBuilder.Entity("DALTW.Data.Models.VariantUnit", b =>
-                {
-                    b.HasOne("DALTW.Data.Models.ProductVariant", "ProductVariant")
-                        .WithMany()
-                        .HasForeignKey("ProductVariantId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("DALTW.Data.Models.Unit", "Unit")
-                        .WithMany()
-                        .HasForeignKey("UnitId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("ProductVariant");
-
-                    b.Navigation("Unit");
-=======
             modelBuilder.Entity("DALTW.Data.Models.ProductVariant", b =>
                 {
                     b.HasOne("DALTW.Data.Models.Unit", "BaseUnit")
@@ -1074,7 +884,6 @@ namespace DALTW.Data.Migrations
                     b.Navigation("Customer");
 
                     b.Navigation("Service");
->>>>>>> tai
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1128,14 +937,11 @@ namespace DALTW.Data.Migrations
                         .IsRequired();
                 });
 
-<<<<<<< HEAD
-=======
             modelBuilder.Entity("DALTW.Data.Models.BlogCategory", b =>
                 {
                     b.Navigation("BlogPosts");
                 });
 
->>>>>>> tai
             modelBuilder.Entity("DALTW.Data.Models.Brand", b =>
                 {
                     b.Navigation("Products");

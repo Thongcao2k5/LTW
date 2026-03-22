@@ -1,24 +1,14 @@
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
-@{
-    var getSetting = ViewBag.GetSetting as Func<string, string> ?? (s => "");
-    var storeName = getSetting("StoreName");
-    if (string.IsNullOrEmpty(storeName)) storeName = "MOTO SHOP";
-}
 
 <div class="top-header">
     <div class="container d-flex justify-content-between align-items-center">
         <div>
-<<<<<<< HEAD
-            <span class="me-3"><i class='bx bx-phone'></i> @getSetting("Hotline")</span>
-            <span><i class='bx bx-envelope'></i> @getSetting("Email")</span>
-=======
             <span class="me-3"><i class='bx bx-phone'></i> 028 123 4567</span>
             <span><i class='bx bx-envelope'></i> support@DALTW.vn</span>
->>>>>>> tai
         </div>
-        <div class="fw-bold text-danger d-none d-md-block">@storeName - CHẤT LƯỢNG TẠO NIỀM TIN</div>
+        <div class="fw-bold text-danger d-none d-md-block">🔥 Miễn phí vận chuyển cho đơn hàng từ 500k</div>
     </div>
 </div>
 
@@ -27,12 +17,12 @@
         <div class="header-logo">
             <a asp-area="" asp-controller="Home" asp-action="Index" class="text-decoration-none d-flex align-items-center">
                 <i class='bx bxs-bolt-circle text-danger fs-1'></i>
-                <span class="fs-3 fw-bolder text-dark ms-2">@storeName.Split(' ')[0]<span class="text-danger">@(storeName.Contains(' ') ? storeName.Substring(storeName.IndexOf(' ')) : "")</span></span>    
+                <span class="fs-3 fw-bolder text-dark ms-2">MOTO<span class="text-danger">SHOP</span></span>
             </a>
         </div>
-
+        
         <div class="header-search">
-            <form class="input-group" asp-area="" asp-controller="Product" asp-action="Search" method="get">    
+            <form class="input-group" asp-area="" asp-controller="Product" asp-action="Search" method="get">
                 <input type="text" name="q" class="form-control search-input" placeholder="Tìm tên phụ tùng, thương hiệu...">
                 <button class="btn search-btn" type="submit"><i class='bx bx-search'></i></button>
             </form>
@@ -42,7 +32,7 @@
             <div class="action-item shrink-search-toggle" onclick="UI.toggleSearch()">
                 <i class='bx bx-search'></i>
             </div>
-
+            
             <div class="action-item">
                 <a asp-area="" asp-controller="Account" asp-action="Profile" class="text-dark d-flex align-items-center">
                     <i class='bx bx-user'></i>
@@ -57,7 +47,7 @@
                                 @if (SignInManager.IsSignedIn(User))
                                 {
                                     <div class="fw-bold text-dark small text-truncate" style="max-width: 150px;">@User.Identity?.Name</div>
-                                    <div class="text-muted" style="font-size: 0.7rem;">Thành viên</div>       
+                                    <div class="text-muted" style="font-size: 0.7rem;">Thành viên</div>
                                 }
                                 else
                                 {
@@ -86,7 +76,7 @@
                             <li>
                                 <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
                                     <button type="submit" class="dropdown-item-custom border-0 bg-transparent w-100 text-start">
-                                        <i class='bx bx-log-out-circle me-2'></i> <span>Đăng xuất</span>     
+                                        <i class='bx bx-log-out-circle me-2'></i> <span>Đăng xuất</span>
                                     </button>
                                 </form>
                             </li>
@@ -100,7 +90,7 @@
                             </li>
                             <li>
                                 <a asp-area="" asp-controller="Account" asp-action="Register" class="dropdown-item-custom">
-                                    <i class='bx bx-user-plus me-2'></i> <span>Đăng ký thành viên</span>    
+                                    <i class='bx bx-user-plus me-2'></i> <span>Đăng ký thành viên</span>
                                 </a>
                             </li>
                         }
@@ -146,17 +136,17 @@
         padding: 0.25em 0.5em;
         border: 2px solid white;
     }
-    .main-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; }       
+    .main-header { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; }
     .header-actions { display: flex; align-items: center; gap: 15px; }
     .action-item { position: relative; cursor: pointer; }
-    .dropdown-menu-custom {
-        position: absolute; top: 100%; right: 0; min-width: 220px;
+    .dropdown-menu-custom { 
+        position: absolute; top: 100%; right: 0; min-width: 220px; 
         background: white; border-radius: 8px; display: none; z-index: 1000;
     }
     .action-item:hover .dropdown-menu-custom { display: block; }
-    .dropdown-item-custom {
-        display: flex; align-items: center; padding: 10px 15px;
-        color: #333; text-decoration: none; transition: 0.2s;
+    .dropdown-item-custom { 
+        display: flex; align-items: center; padding: 10px 15px; 
+        color: #333; text-decoration: none; transition: 0.2s; 
     }
     .dropdown-item-custom:hover { background: #f8f9fa; color: #dc3545; }
 </style>

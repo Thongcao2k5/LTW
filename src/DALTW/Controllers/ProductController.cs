@@ -1,18 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using DALTW.Business.Interfaces;
-<<<<<<< HEAD
-using DALTW.Data.Data;
-=======
->>>>>>> tai
 using System.Threading.Tasks;
 
 namespace DALTW.Controllers
 {
-    public class ProductController : BaseController
+    public class ProductController : Controller
     {
         private readonly IProductService _productService;
 
-        public ProductController(IProductService productService, DALTWDbContext context) : base(context)
+        public ProductController(IProductService productService)
         {
             _productService = productService;
         }

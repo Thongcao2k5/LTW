@@ -1,31 +1,5 @@
 @model IEnumerable<DALTW.Data.Models.ServiceBooking>
 @{
-<<<<<<< HEAD
-    ViewData["Title"] = "Quản lý Lịch hẹn";
-    Layout = "_AdminLayout";
-}
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold m-0 text-uppercase text-primary">Danh sách Đặt lịch hẹn</h4>
-    <div class="d-flex gap-2">
-        <button class="btn btn-outline-danger d-none" id="btnBulkDelete" onclick="handleBulkDelete()">
-            <i class="bx bx-trash me-1"></i>Xóa đã chọn (<span id="selectedCount">0</span>)
-        </button>
-    </div>
-</div>
-
-<div class="card border-0 shadow-sm rounded-3 overflow-hidden">
-    <div class="table-responsive text-nowrap">
-        <table class="table table-hover align-middle m-0">
-            <thead class="table-light">
-                <tr>
-                    <th style="width: 40px"><input class="form-check-input" type="checkbox" id="checkAll"></th>
-                    <th>Khách hàng</th>
-                    <th>Dịch vụ yêu cầu</th>
-                    <th class="text-center">Ngày hẹn</th>
-                    <th class="text-center">Trạng thái</th>
-                    <th class="text-center">Thao tác</th>
-=======
     ViewData["Title"] = "Lịch đặt dịch vụ";
     Layout = "_AdminLayout";
 }
@@ -54,56 +28,11 @@
                     <th>Ngày hẹn</th>
                     <th>Trạng thái</th>
                     <th class="text-end">Thao tác</th>
->>>>>>> tai
                 </tr>
             </thead>
             <tbody>
                 @foreach (var item in Model)
                 {
-<<<<<<< HEAD
-                    <tr id="booking-row-@item.BookingId">
-                        <td><input class="form-check-input row-checkbox" type="checkbox" value="@item.BookingId"></td>
-                        <td>
-                            <div class="fw-bold text-dark">@(item.Customer?.FullName ?? "Khách lẻ")</div>
-                            <small class="text-muted"><i class="bx bx-phone me-1"></i>@(item.Customer?.Phone ?? "N/A")</small>
-                        </td>
-                        <td>
-                            <span class="badge bg-label-primary px-3">@(item.Service?.ServiceName ?? "Dịch vụ chung")</span>
-                            <div class="small text-muted mt-1 text-truncate" style="max-width: 200px;">@item.Notes</div>
-                        </td>
-                        <td class="text-center">
-                            <div class="fw-bold">@item.BookingDate.ToString("dd/MM/yyyy")</div>
-                            <small class="text-muted">@item.BookingDate.ToString("HH:mm")</small>
-                        </td>
-                        <td class="text-center">
-                            @{
-                                var statusClass = item.Status switch {
-                                    "Pending" => "bg-label-warning",
-                                    "Confirmed" => "bg-label-info",
-                                    "Completed" => "bg-label-success",
-                                    "Cancelled" => "bg-label-danger",
-                                    _ => "bg-label-secondary"
-                                };
-                                var statusText = item.Status switch {
-                                    "Pending" => "Chờ duyệt",
-                                    "Confirmed" => "Đã xác nhận",
-                                    "Completed" => "Hoàn thành",
-                                    "Cancelled" => "Đã hủy",
-                                    _ => "Chờ duyệt"
-                                };
-                            }
-                            <span class="badge @statusClass rounded-pill">@statusText</span>
-                        </td>
-                        <td class="text-center">
-                            <div class="d-flex justify-content-center gap-1">
-                                <button class="btn btn-sm btn-icon btn-label-primary" title="Cập nhật trạng thái" onclick="openStatusModal(@item.BookingId, '@item.Status')">
-                                    <i class="bx bx-git-branch"></i>
-                                </button>
-                                <button class="btn btn-sm btn-icon btn-label-danger" title="Xóa" onclick="deleteBooking(@item.BookingId)">
-                                    <i class="bx bx-trash"></i>
-                                </button>
-                            </div>
-=======
                     <tr>
                         <td><span class="fw-bold">#BK-@item.BookingId.ToString("D4")</span></td>
                         <td>
@@ -126,7 +55,6 @@
                         </td>
                         <td class="text-end">
                             <button class="btn btn-sm btn-icon text-primary" onclick="updateBookingStatus(@item.BookingId, '@item.Status')"><i class="bx bx-edit-alt"></i></button>
->>>>>>> tai
                         </td>
                     </tr>
                 }
@@ -134,110 +62,3 @@
         </table>
     </div>
 </div>
-<<<<<<< HEAD
-
-<!-- Modal Update Status -->
-<div class="modal fade" id="statusModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-        <div class="modal-content shadow-lg border-0 rounded-4">
-            <div class="modal-header border-bottom p-4">
-                <h5 class="modal-title fw-bold">Cập nhật lịch hẹn</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body p-4 text-center">
-                <input type="hidden" id="bookingIdInp">
-                <label class="form-label fw-bold small text-uppercase d-block mb-3">Trạng thái lịch hẹn</label>
-                <select id="statusSelect" class="form-select border-primary shadow-none mb-2">
-                    <option value="Pending">Chờ duyệt</option>
-                    <option value="Confirmed">Xác nhận lịch</option>
-                    <option value="Completed">Hoàn thành dịch vụ</option>
-                    <option value="Cancelled">Hủy lịch hẹn</option>
-                </select>
-            </div>
-            <div class="modal-footer border-top p-3 px-4 bg-light-subtle rounded-bottom-4">
-                <button class="btn btn-outline-secondary px-4 rounded-pill" data-bs-dismiss="modal">Hủy</button>
-                <button class="btn btn-primary px-4 rounded-pill" onclick="handleSaveStatus()">Cập nhật ngay</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script>
-        const statusModal = new bootstrap.Modal(document.getElementById('statusModal'));
-
-        $(document).ready(function() {
-            $('#checkAll').on('change', function() {
-                $('.row-checkbox').prop('checked', $(this).is(':checked'));
-                updateBulkDeleteButton();
-            });
-            $(document).on('change', '.row-checkbox', function() {
-                updateBulkDeleteButton();
-            });
-        });
-
-        function updateBulkDeleteButton() {
-            const count = $('.row-checkbox:checked').length;
-            $('#selectedCount').text(count);
-            if(count > 0) $('#btnBulkDelete').removeClass('d-none');
-            else $('#btnBulkDelete').addClass('d-none');
-        }
-
-        function openStatusModal(id, currentStatus) {
-            $('#bookingIdInp').val(id);
-            $('#statusSelect').val(currentStatus || 'Pending');
-            statusModal.show();
-        }
-
-        function handleSaveStatus() {
-            const id = $('#bookingIdInp').val();
-            const status = $('#statusSelect').val();
-            showLoader();
-            $.post('/Admin/Booking/UpdateStatus', { id: id, status: status }, function(res) {
-                hideLoader();
-                if(res.success) {
-                    DS.showToast('Cập nhật trạng thái thành công!', 'success');
-                    location.reload();
-                }
-            });
-        }
-
-        function deleteBooking(id) {
-            DS.confirm({
-                title: 'Xác nhận xóa',
-                message: 'Bạn chắc chắn muốn xóa lịch hẹn này?',
-                onConfirm: function() {
-                    showLoader();
-                    $.post('/Admin/Booking/Delete', { id: id }, function(res) {
-                        hideLoader();
-                        if(res.success) {
-                            DS.showToast('Đã xóa lịch hẹn', 'success');
-                            location.reload();
-                        }
-                    });
-                }
-            });
-        }
-
-        function handleBulkDelete() {
-            const ids = [];
-            $('.row-checkbox:checked').each(function() { ids.push($(this).val()); });
-            DS.confirm({
-                title: 'Xóa hàng loạt',
-                message: `Xóa <strong>${ids.length}</strong> lịch hẹn đã chọn?`,
-                onConfirm: function() {
-                    showLoader();
-                    $.post('/Admin/Booking/BulkDelete', { ids: ids }, function(res) {
-                        hideLoader();
-                        if(res.success) {
-                            DS.showToast('Xóa thành công!', 'success');
-                            location.reload();
-                        }
-                    });
-                }
-            });
-        }
-    </script>
-}
-=======
->>>>>>> tai

@@ -182,12 +182,9 @@ namespace DALTW.Data.Models
         public string? Description { get; set; }
         [StringLength(500)]
         public string? ImageUrl { get; set; }
-<<<<<<< HEAD
         public bool IsActive { get; set; } = true;
-=======
         [StringLength(100)]
         public string? CategoryName { get; set; } // Ví dụ: Bảo dưỡng tổng quát, Vệ sinh nồi, Thay nhớt...
->>>>>>> tai
     }
 
     public class ServiceBooking
@@ -275,7 +272,6 @@ namespace DALTW.Data.Models
         public bool IsActive { get; set; } = true;
     }
 
-<<<<<<< HEAD
     public class SystemSetting
     {
         [Key]
@@ -286,7 +282,8 @@ namespace DALTW.Data.Models
         [StringLength(200)]
         public string? Description { get; set; }
         public string? Group { get; set; } // General, Contact, Social, etc.
-=======
+    }
+
     public class BlogCategory
     {
         [Key]
@@ -318,6 +315,5 @@ namespace DALTW.Data.Models
 
         [ForeignKey("BlogCategoryId")]
         public virtual BlogCategory? Category { get; set; }
->>>>>>> tai
     }
 }

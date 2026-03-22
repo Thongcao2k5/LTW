@@ -2,46 +2,6 @@
 @{
     ViewData["Title"] = "Quản lý Tồn kho";
     Layout = "_AdminLayout";
-<<<<<<< HEAD
-    var lowStockItems = Model.Count(x => x.StockQuantity <= 10);
-    var unitConversions = (IEnumerable<DALTW.Data.Models.VariantUnit>)ViewBag.UnitConversions;
-}
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold m-0 text-uppercase text-primary">Tồn kho hiện tại</h4>
-    <div class="d-flex gap-2">
-        <button class="btn btn-outline-success" onclick="exportToExcel()">
-            <i class="bx bx-export me-1"></i>Xuất Excel
-        </button>
-        <a asp-action="History" class="btn btn-primary shadow-sm">
-            <i class="bx bx-history me-1"></i>Lịch sử nhập xuất
-        </a>
-    </div>
-</div>
-
-<!-- Thống kê nhanh cảnh báo -->
-<div class="row mb-4">
-    <div class="col-md-4">
-        <div id="lowStockCard" class="card border shadow-none @(lowStockItems > 0 ? "bg-label-danger border-danger" : "bg-label-success border-success")">
-            <div class="card-body d-flex align-items-center">
-                <div class="avatar flex-shrink-0 me-3">
-                    <span id="lowStockIcon" class="badge @(lowStockItems > 0 ? "bg-danger" : "bg-success") p-2">
-                        <i class="bx @(lowStockItems > 0 ? "bx-error-alt" : "bx-check-double") fs-3 text-white"></i>
-                    </span>
-                </div>
-                <div>
-                    <h6 class="mb-0 fw-bold">Cảnh báo tồn kho</h6>
-                    <small class="d-block" id="lowStockSummary">@(lowStockItems > 0 ? $"Có {lowStockItems} mặt hàng sắp hết" : "Tất cả mặt hàng đều đủ tồn kho")</small>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card overflow-hidden border shadow-none">
-    <div class="table-responsive text-nowrap">
-        <table class="table table-hover m-0" id="inventoryTable">
-=======
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -54,25 +14,11 @@
 <div class="card overflow-hidden border-0 shadow-sm">
     <div class="table-responsive text-nowrap">
         <table class="table table-hover m-0">
->>>>>>> tai
             <thead class="table-light">
                 <tr>
                     <th>Sản phẩm & Biến thể</th>
                     <th>SKU</th>
                     <th class="text-center">Tồn kho</th>
-<<<<<<< HEAD
-                    <th class="text-center">Đơn vị gốc</th>
-                    <th class="text-end">Hành động</th>
-                </tr>
-            </thead>
-            <tbody id="inventoryTableBody">
-                @foreach (var item in Model)
-                {
-                    var isLowStock = item.StockQuantity <= 10;
-                    var productUnits = unitConversions?.Where(u => u.ProductVariantId == item.ProductVariantId).ToList() ?? new List<DALTW.Data.Models.VariantUnit>();
-                    
-                    <tr id="row-@item.ProductVariantId" data-variant-id="@item.ProductVariantId" class="inventory-row @(isLowStock ? "table-light-danger is-low-stock" : "")">
-=======
                     <th class="text-center">Đơn vị</th>
                     <th class="text-end">Hành động</th>
                 </tr>
@@ -81,27 +27,11 @@
                 @foreach (var item in Model)
                 {
                     <tr>
->>>>>>> tai
                         <td>
                             <div class="fw-bold text-dark">@(item.Product?.ProductName ?? "N/A")</div>
                             <small class="text-muted">@item.VariantName</small>
                         </td>
                         <td><code>@item.SKU</code></td>
-<<<<<<< HEAD
-                        <td class="text-center stock-cell">
-                            <div class="stock-wrapper d-flex flex-column align-items-center">
-                                <span class="stock-val @(isLowStock ? "text-danger fw-bolder fs-5" : "text-dark fw-bold")">@item.StockQuantity</span>
-                                @if (isLowStock)
-                                {
-                                    <span class="badge bg-label-danger small low-badge" style="font-size: 0.6rem;">SẮP HẾT</span>
-                                }
-                            </div>
-                        </td>
-                        <td class="text-center"><span class="badge bg-label-info">@item.BaseUnit?.Symbol</span></td>
-                        <td class="text-end">
-                            <button class="btn btn-sm btn-primary shadow-sm" 
-                                    onclick='openImportModal(@item.ProductVariantId, "@item.VariantName", "@item.BaseUnit?.Symbol", @Html.Raw(Json.Serialize(productUnits.Select(u => new { u.UnitId, u.Unit.Symbol, u.QuantityInBase }))))'>
-=======
                         <td class="text-center">
                             @{
                                 var stockClass = item.StockQuantity <= 5 ? "text-danger fw-bold" : "text-dark";
@@ -111,7 +41,6 @@
                         <td class="text-center">@item.BaseUnit?.Symbol</td>
                         <td class="text-end">
                             <button class="btn btn-sm btn-primary" onclick="openImportModal(@item.ProductVariantId, '@item.VariantName')">
->>>>>>> tai
                                 <i class="bx bx-plus me-1"></i>Nhập kho
                             </button>
                         </td>
@@ -125,45 +54,13 @@
 <!-- Modal Nhập kho -->
 <div class="modal fade" id="importModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
-<<<<<<< HEAD
-        <div class="modal-content shadow-lg border-0 rounded-4">
-            <div class="modal-header border-bottom p-4">
-                <h5 class="modal-title fw-bold">Nhập kho quy đổi</h5>
-=======
         <div class="modal-content shadow-lg border-0">
             <div class="modal-header border-bottom p-4">
                 <h5 class="modal-title fw-bold">Nhập thêm hàng</h5>
->>>>>>> tai
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4">
                 <input type="hidden" id="variantIdInp">
-<<<<<<< HEAD
-                <div class="mb-3 text-center">
-                    <label class="form-label fw-bold small text-uppercase d-block">Sản phẩm</label>
-                    <div id="variantNameDisp" class="fw-bold text-primary fs-6"></div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-bold small text-uppercase">Chọn đơn vị nhập</label>
-                    <select id="unitSelect" class="form-select shadow-sm" onchange="updateCalc()"></select>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-bold small text-uppercase">Số lượng nhập</label>
-                    <input type="number" id="quantityInp" class="form-control shadow-sm" value="1" min="1" oninput="updateCalc()">
-                </div>
-                <div class="alert bg-label-info border-0 d-flex align-items-center p-2 mb-3">
-                    <i class='bx bx-calculator me-2 fs-4'></i>
-                    <span id="calcResult" class="small fw-bold">Quy đổi thực tế: 0 Cái</span>
-                </div>
-                <div>
-                    <label class="form-label fw-bold small text-uppercase">Ghi chú</label>
-                    <textarea id="noteInp" class="form-control" rows="2" placeholder="Ví dụ: Nhập theo thùng..."></textarea>
-                </div>
-            </div>
-            <div class="modal-footer border-top p-3 px-4">
-                <button class="btn btn-outline-secondary px-4 rounded-pill" data-bs-dismiss="modal">Hủy</button>
-                <button class="btn btn-primary px-4 shadow-sm rounded-pill" id="btnConfirmImport" onclick="handleImport()">Xác nhận</button>
-=======
                 <div class="mb-3">
                     <label class="form-label fw-bold small text-uppercase">Sản phẩm</label>
                     <div id="variantNameDisp" class="fw-bold text-primary"></div>
@@ -180,133 +77,11 @@
             <div class="modal-footer border-top p-3 px-4">
                 <button class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Hủy</button>
                 <button class="btn btn-primary px-4" onclick="handleImport()">Xác nhận</button>
->>>>>>> tai
             </div>
         </div>
     </div>
 </div>
 
-<<<<<<< HEAD
-<style>
-    .table-light-danger { background-color: rgba(255, 62, 29, 0.05) !important; }
-    .stock-updated { animation: highlight-pulse 2s ease-out; }
-    @@keyframes highlight-pulse {
-        0% { background-color: #e8fadf; transform: scale(1); }
-        50% { background-color: #d1f2be; transform: scale(1.01); }
-        100% { background-color: transparent; transform: scale(1); }
-    }
-</style>
-
-@section Scripts {
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script>
-        const importModal = new bootstrap.Modal(document.getElementById('importModal'));
-        let currentUnits = [];
-        let baseSymbol = '';
-
-        function openImportModal(id, name, baseUnitSymbol, unitsJson) {
-            $('#variantIdInp').val(id);
-            $('#variantNameDisp').text(name);
-            baseSymbol = baseUnitSymbol || 'Cái';
-            currentUnits = unitsJson || [];
-            
-            const $select = $('#unitSelect');
-            $select.empty();
-            $select.append(`<option value="" data-ratio="1">${baseSymbol} (Gốc)</option>`);
-            currentUnits.forEach(u => {
-                $select.append(`<option value="${u.unitId}" data-ratio="${u.quantityInBase}">${u.symbol} (x${u.quantityInBase})</option>`);
-            });
-
-            $('#quantityInp').val(1);
-            $('#noteInp').val('');
-            updateCalc();
-            importModal.show();
-        }
-
-        function updateCalc() {
-            const qty = parseFloat($('#quantityInp').val()) || 0;
-            const ratio = parseFloat($('#unitSelect option:selected').data('ratio')) || 1;
-            const total = qty * ratio;
-            $('#calcResult').text(`Quy đổi thực tế: ${total.toLocaleString('vi-VN')} ${baseSymbol}`);
-        }
-
-        function updateLowStockSummary() {
-            const lowStockCount = $('.inventory-row.is-low-stock').length;
-            const $card = $('#lowStockCard');
-            const $icon = $('#lowStockIcon');
-            const $summary = $('#lowStockSummary');
-
-            if (lowStockCount > 0) {
-                $card.removeClass('bg-label-success border-success').addClass('bg-label-danger border-danger');
-                $icon.removeClass('bg-success').addClass('bg-danger').find('i').removeClass('bx-check-double').addClass('bx-error-alt');
-                $summary.text(`Có ${lowStockCount} mặt hàng sắp hết`);
-            } else {
-                $card.removeClass('bg-label-danger border-danger').addClass('bg-label-success border-success');
-                $icon.removeClass('bg-danger').addClass('bg-success').find('i').removeClass('bx-error-alt').addClass('bx-check-double');
-                $summary.text('Tất cả mặt hàng đều đủ tồn kho');
-            }
-        }
-
-        function handleImport() {
-            const variantId = $('#variantIdInp').val();
-            const data = {
-                variantId: variantId,
-                quantity: $('#quantityInp').val(),
-                unitId: $('#unitSelect').val(),
-                note: $('#noteInp').val()
-            };
-
-            const $btn = $('#btnConfirmImport');
-            $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Đang lưu...');
-
-            $.post('/Admin/Inventory/UpdateStock', data, function(res) {
-                $btn.prop('disabled', false).text('Xác nhận');
-                
-                if (res.success) {
-                    importModal.hide();
-                    
-                    const $row = $(`#row-${variantId}`);
-                    const $stockVal = $row.find('.stock-val');
-                    
-                    $stockVal.fadeOut(200, function() {
-                        $(this).text(res.newStock).fadeIn(200);
-                    });
-
-                    if (res.newStock > 10) {
-                        $row.removeClass('table-light-danger is-low-stock');
-                        $stockVal.removeClass('text-danger fw-bolder fs-5').addClass('text-dark fw-bold');
-                        $row.find('.low-badge').fadeOut(300, function() { $(this).remove(); });
-                    } else {
-                        $row.addClass('table-light-danger is-low-stock');
-                        $stockVal.addClass('text-danger fw-bolder fs-5').removeClass('text-dark fw-bold');
-                        if ($row.find('.low-badge').length === 0) {
-                            $row.find('.stock-wrapper').append('<span class="badge bg-label-danger small low-badge" style="font-size: 0.6rem;">SẮP HẾT</span>');
-                        }
-                    }
-
-                    updateLowStockSummary();
-
-                    $row.addClass('stock-updated');
-                    setTimeout(() => $row.removeClass('stock-updated'), 2000);
-
-                    DS.showToast(res.message, 'success');
-                } else {
-                    DS.showToast(res.message, 'error');
-                }
-            }).fail(function() {
-                $btn.prop('disabled', false).text('Xác nhận');
-                DS.showToast('Có lỗi xảy ra khi kết nối server!', 'error');
-            });
-        }
-
-        function exportToExcel() {
-            const table = document.getElementById("inventoryTable");
-            const wb = XLSX.utils.table_to_book(table, { sheet: "TonKho" });
-            XLSX.writeFile(wb, `Danh_Sach_Ton_Kho.xlsx`);
-        }
-    </script>
-}
-=======
 @section Scripts {
     <script>
         const importModal = new bootstrap.Modal(document.getElementById('importModal'));
@@ -338,4 +113,3 @@
         }
     </script>
 }
->>>>>>> tai

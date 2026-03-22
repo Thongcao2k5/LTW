@@ -1,34 +1,5 @@
 @model IEnumerable<DALTW.Data.Models.Service>
 @{
-<<<<<<< HEAD
-    ViewData["Title"] = "Danh mục Dịch vụ";
-    Layout = "_AdminLayout";
-}
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold m-0 text-uppercase text-primary">Danh mục Dịch vụ kỹ thuật</h4>
-    <div class="d-flex gap-2">
-        <button class="btn btn-outline-danger d-none" id="btnBulkDelete" onclick="handleBulkDelete()">
-            <i class="bx bx-trash me-1"></i>Xóa đã chọn (<span id="selectedCount">0</span>)
-        </button>
-        <button class="btn btn-primary px-4" onclick="openUpsertModal()">
-            <i class="bx bx-plus me-1"></i> Thêm dịch vụ
-        </button>
-    </div>
-</div>
-
-<div class="card border-0 shadow-sm rounded-3 overflow-hidden">
-    <div class="table-responsive text-nowrap">
-        <table class="table table-hover align-middle m-0">
-            <thead class="table-light">
-                <tr>
-                    <th style="width: 40px"><input class="form-check-input" type="checkbox" id="checkAll"></th>
-                    <th>Ảnh</th>
-                    <th>Tên dịch vụ</th>
-                    <th class="text-end">Giá tham khảo</th>
-                    <th class="text-center">Trạng thái</th>
-                    <th class="text-center">Thao tác</th>
-=======
     ViewData["Title"] = "Danh sách Dịch vụ";
     Layout = "_AdminLayout";
 }
@@ -56,38 +27,11 @@
                     <th>Tên dịch vụ & Mô tả</th>
                     <th>Giá dịch vụ</th>
                     <th class="text-end">Hành động</th>
->>>>>>> tai
                 </tr>
             </thead>
             <tbody>
                 @foreach (var item in Model)
                 {
-<<<<<<< HEAD
-                    <tr id="service-row-@item.ServiceId">
-                        <td><input class="form-check-input row-checkbox" type="checkbox" value="@item.ServiceId"></td>
-                        <td>
-                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/assets/img/elements/no-image.png" : item.ImageUrl)" 
-                                 class="rounded-3 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;">
-                        </td>
-                        <td>
-                            <div class="fw-bold text-dark">@item.ServiceName</div>
-                            <small class="text-muted text-truncate d-block" style="max-width: 300px;">@item.Description</small>
-                        </td>
-                        <td class="text-end fw-bold text-danger">@item.Price.ToString("N0")đ</td>
-                        <td class="text-center">
-                            @if (item.IsActive) { <span class="badge bg-label-success rounded-pill">Đang cung cấp</span> }
-                            else { <span class="badge bg-label-secondary rounded-pill">Tạm dừng</span> }
-                        </td>
-                        <td class="text-center">
-                            <div class="d-flex justify-content-center gap-1">
-                                <button class="btn btn-sm btn-icon btn-label-primary" onclick="openUpsertModal(@item.ServiceId, '@item.ServiceName', @item.Price, '@item.Description', '@item.ImageUrl', @(item.IsActive ? "true" : "false"))">
-                                    <i class="bx bx-edit-alt"></i>
-                                </button>
-                                <button class="btn btn-sm btn-icon btn-label-danger" onclick="deleteService(@item.ServiceId, '@item.ServiceName')">
-                                    <i class="bx bx-trash"></i>
-                                </button>
-                            </div>
-=======
                     <tr>
                         <td>
                             <div class="service-name">@item.ServiceName</div>
@@ -97,7 +41,6 @@
                         <td class="text-end">
                             <a asp-action="Edit" asp-route-id="@item.ServiceId" class="btn btn-sm btn-icon text-primary"><i class="bx bx-edit-alt"></i></a>
                             <button class="btn btn-sm btn-icon text-danger" onclick="confirmDelete(@item.ServiceId, '@item.ServiceName')"><i class="bx bx-trash"></i></button>
->>>>>>> tai
                         </td>
                     </tr>
                 }
@@ -105,146 +48,3 @@
         </table>
     </div>
 </div>
-<<<<<<< HEAD
-
-<!-- Modal Upsert Service -->
-<div class="modal fade" id="upsertModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content shadow-lg border-0 rounded-4">
-            <div class="modal-header border-bottom p-4">
-                <h5 class="modal-title fw-bold" id="modalTitle">Thiết lập dịch vụ</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body p-4">
-                <form id="serviceForm">
-                    <input type="hidden" id="serviceId">
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small text-uppercase">Tên dịch vụ <span class="text-danger">*</span></label>
-                        <input type="text" id="serviceName" class="form-control" placeholder="Ví dụ: Thay nhớt, Bảo dưỡng máy...">
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small text-uppercase">Giá tham khảo (VNĐ)</label>
-                            <input type="number" id="servicePrice" class="form-control" placeholder="0">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small text-uppercase">Trạng thái</label>
-                            <select id="isActive" class="form-select">
-                                <option value="true">Đang cung cấp</option>
-                                <option value="false">Tạm dừng</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small text-uppercase">Link ảnh minh họa</label>
-                        <input type="text" id="imageUrl" class="form-control" placeholder="https://...">
-                    </div>
-                    <div class="mb-0">
-                        <label class="form-label fw-bold small text-uppercase">Mô tả ngắn</label>
-                        <textarea id="description" class="form-control" rows="3" placeholder="Chi tiết dịch vụ..."></textarea>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer border-top p-3 px-4 bg-light-subtle rounded-bottom-4">
-                <button class="btn btn-outline-secondary px-4 rounded-pill" data-bs-dismiss="modal">Hủy</button>
-                <button class="btn btn-primary px-4 rounded-pill" onclick="handleSave()">Lưu dữ liệu</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script>
-        const upsertModal = new bootstrap.Modal(document.getElementById('upsertModal'));
-
-        $(document).ready(function() {
-            $('#checkAll').on('change', function() {
-                $('.row-checkbox').prop('checked', $(this).is(':checked'));
-                updateBulkDeleteButton();
-            });
-            $(document).on('change', '.row-checkbox', function() {
-                updateBulkDeleteButton();
-            });
-        });
-
-        function updateBulkDeleteButton() {
-            const count = $('.row-checkbox:checked').length;
-            $('#selectedCount').text(count);
-            if(count > 0) $('#btnBulkDelete').removeClass('d-none');
-            else $('#btnBulkDelete').addClass('d-none');
-        }
-
-        function openUpsertModal(id = 0, name = '', price = 0, desc = '', img = '', active = true) {
-            $('#serviceId').val(id);
-            $('#serviceName').val(name);
-            $('#servicePrice').val(price);
-            $('#description').val(desc);
-            $('#imageUrl').val(img);
-            $('#isActive').val(active.toString());
-            $('#modalTitle').text(id ? 'Cập nhật dịch vụ' : 'Thêm dịch vụ mới');
-            upsertModal.show();
-        }
-
-        function handleSave() {
-            const data = {
-                ServiceId: $('#serviceId').val(),
-                ServiceName: $('#serviceName').val(),
-                Price: $('#servicePrice').val(),
-                Description: $('#description').val(),
-                ImageUrl: $('#imageUrl').val(),
-                IsActive: $('#isActive').val() === 'true'
-            };
-
-            if(!data.ServiceName) { DS.showToast('Vui lòng nhập tên dịch vụ', 'warning'); return; }
-
-            showLoader();
-            $.post('/Admin/Service/Upsert', data, function(res) {
-                hideLoader();
-                if(res.success) {
-                    DS.showToast('Lưu thông tin thành công!', 'success');
-                    location.reload();
-                } else {
-                    DS.showToast(res.message, 'error');
-                }
-            });
-        }
-
-        function deleteService(id, name) {
-            DS.confirm({
-                title: 'Xác nhận xóa',
-                message: `Bạn có chắc muốn xóa dịch vụ "<strong>${name}</strong>"?`,
-                onConfirm: function() {
-                    showLoader();
-                    $.post('/Admin/Service/Delete', { id: id }, function(res) {
-                        hideLoader();
-                        if(res.success) {
-                            DS.showToast('Đã xóa dịch vụ', 'success');
-                            location.reload();
-                        }
-                    });
-                }
-            });
-        }
-
-        function handleBulkDelete() {
-            const ids = [];
-            $('.row-checkbox:checked').each(function() { ids.push($(this).val()); });
-            DS.confirm({
-                title: 'Xóa hàng loạt',
-                message: `Bạn có chắc muốn xóa <strong>${ids.length}</strong> dịch vụ đã chọn?`,
-                onConfirm: function() {
-                    showLoader();
-                    $.post('/Admin/Service/BulkDelete', { ids: ids }, function(res) {
-                        hideLoader();
-                        if(res.success) {
-                            DS.showToast('Xóa thành công!', 'success');
-                            location.reload();
-                        }
-                    });
-                }
-            });
-        }
-    </script>
-}
-=======
->>>>>>> tai
