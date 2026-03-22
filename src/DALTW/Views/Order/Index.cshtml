@@ -1,0 +1,131 @@
+@model IEnumerable<DALTW.Data.Models.Order>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<IdentityUser> UserManager
+@inject DALTW.Data.Data.DALTWDbContext Context
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+    var user = await UserManager.GetUserAsync(User);
+    var customer = Context.Customers.FirstOrDefault(c => c.UserId == user.Id);
+    var fullName = customer?.FullName ?? user.UserName;
+}   
+
+<div class="breadcrumb-wrapper">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Account" asp-action="Profile">Tài khoản</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Đơn hàng của tôi</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="container mb-5">
+    <div class="row g-4">
+        <!-- SIDEBAR MENU -->
+        <aside class="col-lg-3">
+            <div class="account-sidebar shadow-sm border rounded p-4 bg-white">
+                <div class="d-flex align-items-center gap-3 mb-4 pb-4 border-bottom">
+                    <div style="width: 55px; height: 55px;">
+                        <img src="https://ui-avatars.com/api/?name=@(fullName)&background=random" class="rounded-circle w-100 h-100" alt="Avatar">
+                    </div>
+                    <div class="overflow-hidden">
+                        <h6 class="fw-bold mb-0 text-truncate">@fullName</h6>
+                        <p class="text-muted small mb-0">Thành viên</p>
+                    </div>
+                </div>
+                <ul class="account-nav list-unstyled mb-0">
+                    <li class="mb-2">
+                        <a href="/Account/Profile" class="nav-link p-2 rounded text-dark hover-light">
+                            <i class='bx bx-user me-2'></i> Thông tin cá nhân
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="/Order" class="nav-link p-2 rounded active bg-danger text-white">
+                            <i class='bx bx-package me-2'></i> Đơn hàng của tôi
+                        </a>
+                    </li>
+                    <li class="mt-3 pt-3 border-top">
+                        <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm" class="d-none"></form>
+                        <a href="javascript:void(0)" class="nav-link p-2 rounded text-danger hover-light" onclick="confirmLogout()">
+                            <i class='bx bx-log-out me-2'></i> Đăng xuất
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="col-lg-9">
+            <h4 class="fw-bold mb-4 text-uppercase">ĐƠN HÀNG CỦA TÔI</h4>
+
+            @if (Model != null && Model.Any())
+            {
+                <div id="ordersList">
+                    @foreach (var order in Model)
+                    {
+                        <div class="order-item-card border rounded p-4 mb-3 shadow-sm bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <span class="fw-bold me-2">Mã đơn: #ORD-@order.OrderId</span>
+                                    <span class="text-muted small">| Đặt ngày: @order.OrderDate.ToString("dd/MM/yyyy")</span>
+                                </div>
+                                <span class="badge rounded-pill @GetStatusClass(order.Status)">@order.Status.ToUpper()</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-end pt-3 border-top">
+                                <div>
+                                    <span class="text-muted small">Tổng thanh toán:</span>
+                                    <h5 class="fw-bold text-danger mb-0">@order.TotalAmount.ToString("N0")đ</h5>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Detail" asp-route-id="@order.OrderId" class="btn btn-outline-dark rounded-pill px-4 btn-sm fw-bold">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5 border rounded bg-white shadow-sm">
+                    <i class='bx bx-receipt text-muted mb-3' style="font-size: 4rem;"></i>
+                    <h5 class="fw-bold">Bạn chưa có đơn hàng nào</h5>
+                    <p class="text-muted mb-4">Hãy khám phá thêm nhiều phụ tùng chất lượng tại DALTW nhé!</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-danger rounded-pill px-5 fw-bold shadow-sm">MUA SẮM NGAY</a>
+                </div>
+            }
+        </div>
+    </div>
+</main>
+
+@functions {
+    public string GetStatusClass(string status)
+    {
+        return status.ToLower() switch
+        {
+            "pending" => "bg-warning text-dark",
+            "processing" => "bg-info text-white",
+            "shipping" => "bg-primary text-white",
+            "completed" => "bg-success text-white",
+            "cancelled" => "bg-secondary text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+}
+
+<style>
+    .hover-light:hover { background-color: #f8f9fa; }
+    .nav-link { transition: 0.2s; text-decoration: none; display: block; }
+</style>
+
+@section Scripts {
+    <script>
+        function confirmLogout() {
+            if(confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                document.getElementById('logoutForm').submit();
+            }
+        }
+    </script>
+}

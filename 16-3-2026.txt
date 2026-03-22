@@ -5,9 +5,9 @@ Dưới đây là danh sách các hạng mục cần thực hiện để đáp �
 
 1. CẤU TRÚC LẠI KIẾN TRÚC HỆ THỐNG (LAYERED ARCHITECTURE)
    - Tách project hiện tại thành các lớp riêng biệt:
-     + MotoShop.Web (Presentation Layer - MVC)
-     + MotoShop.Business (Business Logic Layer)
-     + MotoShop.Data (Data Access Layer - EF Core & Repositories)
+     + DALTW.Web (Presentation Layer - MVC)
+     + DALTW.Business (Business Logic Layer)
+     + DALTW.Data (Data Access Layer - EF Core & Repositories)
 
 2. THIẾT LẬP DATABASE (CODE FIRST + MIGRATION)
    - Chuyển từ việc dùng file database.sql thủ công sang EF Core Migrations.

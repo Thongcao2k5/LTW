@@ -1,0 +1,130 @@
+@model DALTW.Business.DTOs.CartDto
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="breadcrumb-wrapper">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Giỏ hàng của bạn</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="container mb-5">
+    @if (Model != null && Model.Items.Any())
+    {
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">Giỏ hàng <span class="fs-5 text-muted fw-normal">(@Model.TotalItems sản phẩm)</span></h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="cart-table-wrapper border rounded bg-white">
+                    <table class="cart-table w-100">
+                        <thead class="bg-light border-bottom">
+                            <tr>
+                                <th class="p-3">Sản phẩm</th>
+                                <th class="p-3 text-center">Giá</th>
+                                <th class="p-3 text-center" style="width: 150px;">Số lượng</th>
+                                <th class="p-3 text-center">Tổng cộng</th>
+                                <th class="p-3"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr class="cart-item-row border-bottom" data-id="@item.ProductId" data-price="@item.Price">
+                                    <td class="p-3">
+                                        <div class="cart-product d-flex align-items-center">
+                                            <div class="cart-product-img me-3" style="width: 80px;">
+                                                <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://via.placeholder.com/80x80?text=No+Image" : item.ImageUrl)" 
+                                                     class="img-fluid rounded" alt="@item.ProductName">
+                                            </div>
+                                            <div class="cart-product-info">
+                                                <a href="/Product/Details?slug=@item.Slug" class="name text-dark fw-bold text-decoration-none">@item.ProductName</a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-3 text-center">@item.Price.ToString("N0")đ</td>
+                                    <td class="p-3">
+                                        <div class="qty-selector d-flex align-items-center justify-content-center border rounded">
+                                            <button class="qty-btn btn btn-sm py-0" onclick="updateQty(@item.ProductId, -1)"><i class='bx bx-minus'></i></button>
+                                            <input type="text" class="qty-input border-0 text-center" style="width: 40px;" value="@item.Quantity" readonly>
+                                            <button class="qty-btn btn btn-sm py-0" onclick="updateQty(@item.ProductId, 1)"><i class='bx bx-plus'></i></button>
+                                        </div>
+                                    </td>
+                                    <td class="p-3 text-center fw-bold text-danger">@item.TotalPrice.ToString("N0")đ</td>
+                                    <td class="p-3 text-end">
+                                        <button class="btn btn-link text-muted" onclick="removeItem(@item.ProductId)"><i class='bx bx-trash fs-5'></i></button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="cart-summary-card p-4 border rounded bg-white shadow-sm">
+                    <h5 class="fw-bold mb-4 border-bottom pb-2">TỔNG ĐƠN HÀNG</h5>
+                    <div class="summary-item d-flex justify-content-between mb-3">
+                        <span>Tạm tính</span>
+                        <span class="fw-bold">@Model.GrandTotal.ToString("N0")đ</span>
+                    </div>
+                    <div class="summary-item d-flex justify-content-between mb-3">
+                        <span>Phí vận chuyển</span>
+                        <span class="text-success small">Miễn phí</span>
+                    </div>
+                    <hr>
+                    <div class="summary-total d-flex justify-content-between mb-4">
+                        <span class="h5 fw-bold">Tổng cộng</span>
+                        <span class="h4 fw-bold text-danger">@Model.GrandTotal.ToString("N0")đ</span>
+                    </div>
+                    <a href="/Cart/Checkout" class="btn btn-danger w-100 py-3 rounded-pill fw-bold mb-3 shadow-sm">TIẾN HÀNH THANH TOÁN</a>
+                    <a href="/Product" class="btn btn-outline-dark w-100 py-2 rounded-pill fw-bold">TIẾP TỤC MUA HÀNG</a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <div class="mb-4"><i class='bx bx-shopping-bag text-muted' style="font-size: 5rem;"></i></div>
+            <h3 class="fw-bold">Giỏ hàng của bạn đang trống</h3>
+            <p class="text-muted mb-4">Hãy chọn những phụ tùng chất lượng nhất cho xế yêu của bạn nhé!</p>
+            <a href="/Product" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold shadow-sm">QUAY LẠI CỬA HÀNG</a>
+        </div>
+    }
+</main>
+
+@section Scripts {
+    <script>
+        function updateQty(productId, change) {
+            $.ajax({
+                url: '/Cart/AddToCart',
+                type: 'POST',
+                data: { productId: productId, quantity: change },
+                success: function(res) {
+                    location.reload();
+                }
+            });
+        }
+
+        function removeItem(productId) {
+            if(confirm('Xóa sản phẩm này khỏi giỏ hàng?')) {
+                $.ajax({
+                    url: '/Cart/RemoveFromCart',
+                    type: 'POST',
+                    data: { productId: productId },
+                    success: function(res) {
+                        location.reload();
+                    }
+                });
+            }
+        }
+    </script>
+}

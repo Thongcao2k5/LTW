@@ -1,0 +1,26 @@
+@model IEnumerable<DALTW.Data.Models.Category>
+
+<div class="mega-menu shadow-sm">
+    <div class="container">
+        <div class="mega-menu-grid">
+            @foreach (var parent in Model)
+            {
+                <div class="mega-column">
+                    <h6 class="mega-title">
+                        <i class='bx bx-category-alt me-2'></i>@parent.CategoryName
+                    </h6>
+                    <ul class="mega-links">
+                        @foreach (var sub in parent.SubCategories)
+                        {
+                            <li>
+                                <a asp-area="" asp-controller="Product" asp-action="Category" asp-route-slug="@sub.Slug">
+                                    @sub.CategoryName
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,206 @@
+@using DALTW.Business.Helpers
+@model PagedList<DALTW.Business.DTOs.ProductDto>
+
+@{
+    ViewData["Title"] = "Tất cả sản phẩm";
+}
+
+<!-- 1. BREADCRUMB -->
+<div class="breadcrumb-wrapper">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Tất cả sản phẩm</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="container mb-5">
+    <div class="row">
+        <!-- 2. FILTER SIDEBAR (Desktop) -->
+        <aside class="col-lg-3 d-none d-lg-block">
+            <form asp-action="Index" method="get" id="filterForm">
+                <div class="filter-sidebar">
+                    <!-- Sắp xếp và tìm kiếm ẩn -->
+                    <input type="hidden" name="sortBy" id="hiddenSortBy" value="@ViewBag.SortBy" />
+                    <input type="hidden" name="keyword" value="@ViewBag.Keyword" />
+
+                    <!-- Bike Model Filter -->
+                    <div class="filter-widget">
+                        <h5 class="filter-title">Dòng xe</h5>
+                        <ul class="filter-list">
+                            @if (ViewBag.BikeModels != null)
+                            {
+                                foreach (var bike in (IEnumerable<DALTW.Data.Models.BikeModel>)ViewBag.BikeModels)
+                                {
+                                    <li class="filter-item">
+                                        <div class="d-flex align-items-center">
+                                            <input type="checkbox" name="bikeModelIds" value="@bike.BikeModelId" id="bike_@bike.BikeModelId" 
+                                                   @(ViewBag.SelectedBikeModelIds != null && ((List<int>)ViewBag.SelectedBikeModelIds).Contains(bike.BikeModelId) ? "checked" : "")>
+                                            <label for="bike_@bike.BikeModelId">@bike.BrandName @bike.ModelName</label>
+                                        </div>
+                                    </li>
+                                }
+                            }
+                        </ul>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="filter-widget">
+                        <h5 class="filter-title">Danh mục</h5>
+                        <ul class="filter-list">
+                            @if (ViewBag.Categories != null)
+                            {
+                                foreach (var cat in (IEnumerable<DALTW.Data.Models.Category>)ViewBag.Categories)
+                                {
+                                    <li class="filter-item">
+                                        <div class="d-flex align-items-center">
+                                            <input type="checkbox" name="categoryIds" value="@cat.CategoryId" id="cat_@cat.CategoryId"
+                                                   @(ViewBag.SelectedCategoryIds != null && ((List<int>)ViewBag.SelectedCategoryIds).Contains(cat.CategoryId) ? "checked" : "")>
+                                            <label for="cat_@cat.CategoryId">@cat.CategoryName</label>
+                                        </div>
+                                    </li>
+                                }
+                            }
+                        </ul>
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div class="filter-widget">
+                        <h5 class="filter-title">Thương hiệu</h5>
+                        <ul class="filter-list">
+                            @if (ViewBag.Brands != null)
+                            {
+                                foreach (var brand in (IEnumerable<DALTW.Data.Models.Brand>)ViewBag.Brands)
+                                {
+                                    <li class="filter-item">
+                                        <div class="d-flex align-items-center">
+                                            <input type="checkbox" name="brandIds" value="@brand.BrandId" id="brand_@brand.BrandId"
+                                                   @(ViewBag.SelectedBrandIds != null && ((List<int>)ViewBag.SelectedBrandIds).Contains(brand.BrandId) ? "checked" : "")>
+                                            <label for="brand_@brand.BrandId">@brand.BrandName</label>
+                                        </div>
+                                    </li>
+                                }
+                            }
+                        </ul>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-widget">
+                        <h5 class="filter-title">Khoảng giá (đ)</h5>
+                        <div class="price-range-inputs">
+                            <input type="number" name="minPrice" value="@ViewBag.MinPrice" placeholder="Từ">
+                            <span>-</span>
+                            <input type="number" name="maxPrice" value="@ViewBag.MaxPrice" placeholder="Đến">
+                        </div>
+                        <button type="submit" class="btn btn-danger btn-sm w-100 mt-3 rounded-pill fw-bold">ÁP DỤNG BỘ LỌC</button>
+                        <a asp-action="Index" class="btn btn-link btn-sm w-100 mt-2 text-decoration-none text-muted">Xóa tất cả</a>
+                    </div>
+                </div>
+            </form>
+        </aside>
+
+        <!-- 3. MAIN CONTENT -->
+        <div class="col-lg-9">
+            <!-- Mobile Filter Button -->
+            <button class="btn btn-outline-dark mobile-filter-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileFilter">
+                <i class='bx bx-filter-alt'></i> BỘ LỌC
+            </button>
+
+            <!-- Page Title & Sort Bar -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold mb-0">Tất cả sản phẩm</h3>
+                <p class="text-muted mb-0 d-none d-md-block">Tìm thấy @Model.TotalCount sản phẩm</p>
+            </div>
+
+            <div class="shop-control-bar">
+                <div class="d-flex align-items-center">
+                    <span class="text-muted me-3 small">Sắp xếp:</span>
+                    <select class="sort-select" id="mainSortBy" onchange="updateSort(this.value)">
+                        <option value="newest" selected="@(ViewBag.SortBy == "newest")">Mới nhất</option>
+                        <option value="price_asc" selected="@(ViewBag.SortBy == "price_asc")">Giá tăng dần</option>
+                        <option value="price_desc" selected="@(ViewBag.SortBy == "price_desc")">Giá giảm dần</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4" id="productGrid">
+                @foreach (var product in Model)
+                {
+                    <div class="col">
+                        <div class="product-card h-100 d-flex flex-column">
+                            <div class="product-img-wrapper">
+                                <a asp-action="Details" asp-route-slug="@product.Slug">
+                                    <img src="@(string.IsNullOrEmpty(product.PrimaryImageUrl) ? "https://via.placeholder.com/400x400?text=No+Image" : product.PrimaryImageUrl)" 
+                                         alt="@product.ProductName" loading="lazy">
+                                </a>
+                            </div>
+                            <div class="product-info flex-grow-1">
+                                <span class="brand text-uppercase">@product.BrandName</span>
+                                <h6 class="name">
+                                    <a asp-action="Details" asp-route-slug="@product.Slug" class="text-decoration-none text-dark">
+                                        @product.ProductName
+                                    </a>
+                                </h6>
+                                <div class="product-price">
+                                    <span class="current text-danger fw-bold">@product.MinPrice.ToString("N0")đ</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-add-cart rounded-pill fw-bold mt-3" data-id="@product.ProductId">
+                                <i class='bx bx-cart-add fs-4'></i> <span class="d-none d-md-inline ms-2">THÊM VÀO GIỎ</span>
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- 4. PAGINATION -->
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="pagination-wrapper mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item @(!Model.HasPrevious ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("Index", new { page = Model.CurrentPage - 1, categoryIds = ViewBag.SelectedCategoryIds, brandIds = ViewBag.SelectedBrandIds, bikeModelIds = ViewBag.SelectedBikeModelIds, minPrice = ViewBag.MinPrice, maxPrice = ViewBag.MaxPrice, sortBy = ViewBag.SortBy, keyword = ViewBag.Keyword })">
+                                <i class='bx bx-chevron-left'></i>
+                            </a>
+                        </li>
+                        
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { page = i, categoryIds = ViewBag.SelectedCategoryIds, brandIds = ViewBag.SelectedBrandIds, bikeModelIds = ViewBag.SelectedBikeModelIds, minPrice = ViewBag.MinPrice, maxPrice = ViewBag.MaxPrice, sortBy = ViewBag.SortBy })">@i</a>
+                            </li>
+                        }
+
+                        <li class="page-item @(!Model.HasNext ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("Index", new { page = Model.CurrentPage + 1, categoryIds = ViewBag.SelectedCategoryIds, brandIds = ViewBag.SelectedBrandIds, bikeModelIds = ViewBag.SelectedBikeModelIds, minPrice = ViewBag.MinPrice, maxPrice = ViewBag.MaxPrice, sortBy = ViewBag.SortBy })">
+                                <i class='bx bx-chevron-right'></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        function updateSort(val) {
+            document.getElementById('hiddenSortBy').value = val;
+            document.getElementById('filterForm').submit();
+        }
+
+        // Tự động giữ giá trị sort
+        $(document).ready(function() {
+            let params = new URLSearchParams(window.location.search);
+            if (params.has('sortBy')) {
+                $('#mainSortBy').val(params.get('sortBy'));
+                $('#hiddenSortBy').val(params.get('sortBy'));
+            }
+        });
+    </script>
+}
