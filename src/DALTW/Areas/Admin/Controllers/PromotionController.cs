@@ -2,9 +2,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DALTW.Data.Data;
 using DALTW.Data.Models;
+<<<<<<< HEAD
 using System;
 using System.Collections.Generic;
 using System.Linq;
+=======
+>>>>>>> tai
 using System.Threading.Tasks;
 
 namespace DALTW.Areas.Admin.Controllers
@@ -21,13 +24,18 @@ namespace DALTW.Areas.Admin.Controllers
 
         public async Task<IActionResult> Index()
         {
+<<<<<<< HEAD
             var promotions = await _context.Promotions.OrderByDescending(p => p.StartDate).ToListAsync();
+=======
+            var promotions = await _context.Promotions.ToListAsync();
+>>>>>>> tai
             return View(promotions);
         }
 
         [HttpPost]
         public async Task<IActionResult> Upsert(Promotion promotion)
         {
+<<<<<<< HEAD
             if (string.IsNullOrEmpty(promotion.PromotionName))
                 return Json(new { success = false, message = "Tên khuyến mãi không được để trống" });
 
@@ -86,3 +94,19 @@ namespace DALTW.Areas.Admin.Controllers
         }
     }
 }
+=======
+            if (ModelState.IsValid)
+            {
+                if (promotion.PromotionId == 0)
+                    _context.Promotions.Add(promotion);
+                else
+                    _context.Promotions.Update(promotion);
+
+                await _context.SaveChangesAsync();
+                return Json(new { success = true });
+            }
+            return Json(new { success = false });
+        }
+    }
+}
+>>>>>>> tai

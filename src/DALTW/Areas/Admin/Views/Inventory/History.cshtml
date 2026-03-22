@@ -1,10 +1,15 @@
 @model IEnumerable<DALTW.Data.Models.InventoryTransaction>
 @{
+<<<<<<< HEAD
     ViewData["Title"] = "Lịch sử Tồn kho";
+=======
+    ViewData["Title"] = "Lịch sử Nhập xuất";
+>>>>>>> tai
     Layout = "_AdminLayout";
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
+<<<<<<< HEAD
     <div class="d-flex align-items-center gap-3">
         <a asp-action="Index" class="btn btn-icon btn-outline-secondary rounded-circle"><i class="bx bx-arrow-back"></i></a>
         <h4 class="fw-bold m-0 text-uppercase text-primary">Lịch sử Nhập / Xuất kho</h4>
@@ -25,6 +30,23 @@
                     <th>Loại giao dịch</th>
                     <th>Sản phẩm</th>
                     <th class="text-center">Số lượng (Gốc)</th>
+=======
+    <h4 class="fw-bold m-0 text-uppercase">Lịch sử Giao dịch Kho</h4>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bx bx-arrow-back me-1"></i>Quay lại Tồn kho
+    </a>
+</div>
+
+<div class="card overflow-hidden border-0 shadow-sm">
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover m-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Ngày giao dịch</th>
+                    <th>Sản phẩm & Biến thể</th>
+                    <th class="text-center">Loại</th>
+                    <th class="text-center">Số lượng</th>
+>>>>>>> tai
                     <th>Ghi chú</th>
                 </tr>
             </thead>
@@ -32,6 +54,7 @@
                 @foreach (var item in Model)
                 {
                     <tr>
+<<<<<<< HEAD
                         <td>
                             <div class="fw-bold">@item.TransactionDate.ToString("dd/MM/yyyy")</div>
                             <small class="text-muted">@item.TransactionDate.ToString("HH:mm")</small>
@@ -46,22 +69,42 @@
                                 <span class="badge bg-label-warning rounded-pill"><i class="bx bx-up-arrow-circle me-1"></i>Xuất kho</span>
                             }
                         </td>
+=======
+                        <td>@item.TransactionDate.ToString("dd/MM/yyyy HH:mm")</td>
+>>>>>>> tai
                         <td>
                             <div class="fw-bold text-dark">@(item.ProductVariant?.Product?.ProductName ?? "N/A")</div>
                             <small class="text-muted">@item.ProductVariant?.VariantName</small>
                         </td>
                         <td class="text-center">
+<<<<<<< HEAD
                             <span class="fw-bold @(item.TransactionType == "IN" ? "text-success" : "text-danger") fs-6">
                                 @(item.TransactionType == "IN" ? "+" : "-")@item.Quantity
                             </span>
                         </td>
                         <td><small class="text-muted text-wrap" style="max-width: 250px; display: inline-block;">@item.Note</small></td>
+=======
+                            @if (item.TransactionType == "IN")
+                            {
+                                <span class="badge bg-label-success">NHẬP KHO</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-label-danger">XUẤT KHO</span>
+                            }
+                        </td>
+                        <td class="text-center fw-bold @(item.TransactionType == "IN" ? "text-success" : "text-danger")">
+                            @(item.TransactionType == "IN" ? "+" : "-") @Math.Abs(item.Quantity)
+                        </td>
+                        <td><small class="text-muted">@item.Note</small></td>
+>>>>>>> tai
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 </div>
+<<<<<<< HEAD
 
 @section Scripts {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -73,3 +116,5 @@
         }
     </script>
 }
+=======
+>>>>>>> tai

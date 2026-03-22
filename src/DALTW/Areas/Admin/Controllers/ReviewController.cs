@@ -1,7 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DALTW.Data.Data;
+<<<<<<< HEAD
 using System.Collections.Generic;
+=======
+>>>>>>> tai
 using System.Linq;
 using System.Threading.Tasks;
 

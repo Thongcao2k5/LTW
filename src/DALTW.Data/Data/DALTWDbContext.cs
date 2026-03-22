@@ -25,10 +25,15 @@ namespace DALTW.Data.Data
         public DbSet<InventoryTransaction> InventoryTransactions { get; set; }
         public DbSet<ProductReview> ProductReviews { get; set; }
         public DbSet<Promotion> Promotions { get; set; }
+<<<<<<< HEAD
         public DbSet<VariantUnit> VariantUnits { get; set; }
         public DbSet<ProductAttribute> ProductAttributes { get; set; }
         public DbSet<AttributeValue> AttributeValues { get; set; }
         public DbSet<SystemSetting> SystemSettings { get; set; }
+=======
+        public DbSet<BlogCategory> BlogCategories { get; set; }
+        public DbSet<BlogPost> BlogPosts { get; set; }
+>>>>>>> tai
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

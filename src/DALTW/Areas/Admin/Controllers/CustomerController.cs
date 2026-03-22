@@ -1,8 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DALTW.Data.Data;
+<<<<<<< HEAD
 using System.Collections.Generic;
 using System.Linq;
+=======
+>>>>>>> tai
 using System.Threading.Tasks;
 
 namespace DALTW.Areas.Admin.Controllers
@@ -19,6 +22,7 @@ namespace DALTW.Areas.Admin.Controllers
 
         public async Task<IActionResult> Index()
         {
+<<<<<<< HEAD
             var customers = await _context.Customers.OrderByDescending(c => c.CreatedDate).ToListAsync();
             return View(customers);
         }
@@ -45,3 +49,10 @@ namespace DALTW.Areas.Admin.Controllers
         }
     }
 }
+=======
+            var customers = await _context.Customers.ToListAsync();
+            return View(customers);
+        }
+    }
+}
+>>>>>>> tai

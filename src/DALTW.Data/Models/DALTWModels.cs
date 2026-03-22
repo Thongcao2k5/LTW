@@ -182,7 +182,12 @@ namespace DALTW.Data.Models
         public string? Description { get; set; }
         [StringLength(500)]
         public string? ImageUrl { get; set; }
+<<<<<<< HEAD
         public bool IsActive { get; set; } = true;
+=======
+        [StringLength(100)]
+        public string? CategoryName { get; set; } // Ví dụ: Bảo dưỡng tổng quát, Vệ sinh nồi, Thay nhớt...
+>>>>>>> tai
     }
 
     public class ServiceBooking
@@ -270,6 +275,7 @@ namespace DALTW.Data.Models
         public bool IsActive { get; set; } = true;
     }
 
+<<<<<<< HEAD
     public class SystemSetting
     {
         [Key]
@@ -280,5 +286,38 @@ namespace DALTW.Data.Models
         [StringLength(200)]
         public string? Description { get; set; }
         public string? Group { get; set; } // General, Contact, Social, etc.
+=======
+    public class BlogCategory
+    {
+        [Key]
+        public int BlogCategoryId { get; set; }
+        [Required, StringLength(200)]
+        public string CategoryName { get; set; }
+        [StringLength(255)]
+        public string? Slug { get; set; }
+        public virtual ICollection<BlogPost> BlogPosts { get; set; } = new List<BlogPost>();
+    }
+
+    public class BlogPost
+    {
+        [Key]
+        public int BlogPostId { get; set; }
+        public int? BlogCategoryId { get; set; }
+        [Required, StringLength(300)]
+        public string Title { get; set; }
+        [StringLength(350)]
+        public string? Slug { get; set; }
+        [StringLength(1000)]
+        public string? Summary { get; set; }
+        public string? Content { get; set; }
+        [StringLength(500)]
+        public string? ImageUrl { get; set; }
+        public DateTime CreatedDate { get; set; } = DateTime.Now;
+        public bool IsActive { get; set; } = true;
+        public int ViewCount { get; set; } = 0;
+
+        [ForeignKey("BlogCategoryId")]
+        public virtual BlogCategory? Category { get; set; }
+>>>>>>> tai
     }
 }

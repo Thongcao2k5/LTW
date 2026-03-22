@@ -3,7 +3,10 @@ using Microsoft.EntityFrameworkCore;
 using DALTW.Data.Data;
 using System.Linq;
 using System.Threading.Tasks;
+<<<<<<< HEAD
 using System.Collections.Generic;
+=======
+>>>>>>> tai
 
 namespace DALTW.Areas.Admin.Controllers
 {
@@ -19,6 +22,7 @@ namespace DALTW.Areas.Admin.Controllers
 
         public async Task<IActionResult> Index()
         {
+<<<<<<< HEAD
             try 
             {
                 var bookings = await _context.ServiceBookings
@@ -34,6 +38,14 @@ namespace DALTW.Areas.Admin.Controllers
                 // Nếu lỗi DB, trả về danh sách rỗng thay vì làm sập trang
                 return View(new List<DALTW.Data.Models.ServiceBooking>());
             }
+=======
+            var bookings = await _context.ServiceBookings
+                .Include(b => b.Customer)
+                .Include(b => b.Service)
+                .OrderByDescending(b => b.BookingDate)
+                .ToListAsync();
+            return View(bookings);
+>>>>>>> tai
         }
 
         [HttpPost]
@@ -46,6 +58,7 @@ namespace DALTW.Areas.Admin.Controllers
             await _context.SaveChangesAsync();
             return Json(new { success = true });
         }
+<<<<<<< HEAD
 
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
@@ -68,3 +81,7 @@ namespace DALTW.Areas.Admin.Controllers
         }
     }
 }
+=======
+    }
+}
+>>>>>>> tai

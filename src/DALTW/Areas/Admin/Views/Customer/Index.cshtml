@@ -13,32 +13,50 @@
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
+<<<<<<< HEAD
     <h4 class="fw-bold m-0 text-uppercase text-primary">Khách hàng hệ thống</h4>
     <div class="d-flex gap-2">
         <button class="btn btn-outline-danger d-none" id="btnBulkDelete" onclick="handleBulkDelete()">
             <i class="bx bx-trash me-1"></i>Xóa đã chọn (<span id="selectedCount">0</span>)
         </button>
         <button class="btn btn-outline-success" onclick="exportToExcel()">
+=======
+    <h4 class="fw-bold m-0 text-uppercase">Khách hàng hệ thống</h4>
+    <div class="d-flex gap-2">
+        <button class="btn btn-outline-success">
+>>>>>>> tai
             <i class="bx bx-export me-1"></i>Xuất danh sách
         </button>
     </div>
 </div>
 
+<<<<<<< HEAD
 <div class="card overflow-hidden border-0 shadow-sm rounded-3">
     <div class="table-responsive text-nowrap">
         <table class="table table-hover align-middle m-0" id="customerTable">
+=======
+<div class="card overflow-hidden border-0 shadow-sm">
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover m-0">
+>>>>>>> tai
             <thead class="table-light">
                 <tr>
                     <th style="width: 40px"><input class="form-check-input" type="checkbox" id="checkAll"></th>
                     <th>Khách hàng</th>
                     <th>Liên hệ</th>
+<<<<<<< HEAD
                     <th class="text-center">Ngày tham gia</th>
                     <th class="text-center">Thao tác</th>
+=======
+                    <th>Ngày tham gia</th>
+                    <th class="text-end">Hành động</th>
+>>>>>>> tai
                 </tr>
             </thead>
             <tbody>
                 @foreach (var item in Model)
                 {
+<<<<<<< HEAD
                     <tr id="customer-row-@item.CustomerId">
                         <td><input class="form-check-input row-checkbox" type="checkbox" value="@item.CustomerId"></td>
                         <td>
@@ -49,10 +67,23 @@
                                 <div>
                                     <div class="customer-name">@item.FullName</div>
                                     <span class="badge bg-label-secondary mt-1" style="font-size: 10px">Thành viên</span>
+=======
+                    <tr>
+                        <td><input class="form-check-input" type="checkbox"></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-circle me-3 bg-label-primary text-primary fw-bold">
+                                    @item.FullName.Substring(0, 1).ToUpper()
+                                </div>
+                                <div>
+                                    <div class="customer-name">@item.FullName</div>
+                                    <span class="badge bg-label-secondary" style="font-size: 10px">Thành viên</span>
+>>>>>>> tai
                                 </div>
                             </div>
                         </td>
                         <td>
+<<<<<<< HEAD
                             <div class="contact-info"><i class="bx bx-phone-call"></i> @(item.Phone ?? "Không có SĐT")</div>
                             <div class="contact-info"><i class="bx bx-map"></i> @(item.Address ?? "Không có địa chỉ")</div>
                         </td>
@@ -63,6 +94,15 @@
                                     <i class="bx bx-trash"></i>
                                 </button>
                             </div>
+=======
+                            <div class="contact-info"><i class="bx bx-phone-call"></i> @(item.Phone ?? "N/A")</div>
+                            <div class="contact-info"><i class="bx bx-map"></i> @(item.Address ?? "N/A")</div>
+                        </td>
+                        <td>@item.CreatedDate.ToString("dd/MM/yyyy")</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-icon text-info" title="Xem lịch sử mua hàng"><i class="bx bx-shopping-bag"></i></button>
+                            <button class="btn btn-sm btn-icon text-primary" title="Chỉnh sửa"><i class="bx bx-edit-alt"></i></button>
+>>>>>>> tai
                         </td>
                     </tr>
                 }
@@ -70,6 +110,7 @@
         </table>
     </div>
 </div>
+<<<<<<< HEAD
 
 @section Scripts {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -136,3 +177,5 @@
         }
     </script>
 }
+=======
+>>>>>>> tai
