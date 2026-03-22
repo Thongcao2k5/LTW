@@ -1,0 +1,129 @@
+@using DALTW.Models.ViewModels
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="breadcrumb-wrapper">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Đăng ký tài khoản</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<main class="auth-wrapper">
+    <div class="container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>ĐĂNG KÝ TÀI KHOẢN</h2>
+                <p>Trở thành thành viên DALTW để nhận ngay các ưu đãi đặc biệt.</p>
+            </div>
+
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label-custom">Họ và tên *</label>
+                    <input asp-for="FullName" class="form-control form-control-custom" placeholder="Nhập họ và tên của bạn">
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label-custom">Email *</label>
+                        <input asp-for="Email" class="form-control form-control-custom" placeholder="email@vi dụ.com">
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="PhoneNumber" class="form-label-custom">Số điện thoại *</label>
+                        <input asp-for="PhoneNumber" class="form-control form-control-custom" placeholder="Nhập số điện thoại">
+                        <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label-custom">Mật khẩu *</label>
+                    <div class="password-group">
+                        <input asp-for="Password" id="regPassword" class="form-control form-control-custom" placeholder="Tối thiểu 6 ký tự">
+                        <i class='bx bx-hide password-toggle-icon' onclick="togglePass('regPassword', this)"></i>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label-custom">Xác nhận mật khẩu *</label>
+                    <div class="password-group">
+                        <input asp-for="ConfirmPassword" id="regConfirmPassword" class="form-control form-control-custom" placeholder="Nhập lại mật khẩu">
+                        <i class='bx bx-hide password-toggle-icon' onclick="togglePass('regConfirmPassword', this)"></i>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                        <label class="form-check-label text-muted small" for="termsCheck">
+                            Tôi đồng ý với <a href="/Info/Terms" class="text-danger">Điều khoản sử dụng</a> và Chính sách bảo mật của DALTW.
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-danger btn-lg w-100 rounded-pill fw-bold mb-4">ĐĂNG KÝ NGAY</button>
+            </form>
+
+            <!-- 4. ADDITIONAL OPTIONS -->
+            <div class="text-center">
+                <p class="text-muted small mb-0">Đã có tài khoản? <a href="/Account/Login" class="text-danger fw-bold text-decoration-none">Đăng nhập</a></p>
+            </div>
+
+            <div class="social-auth-divider">
+                <span>Hoặc đăng ký nhanh bằng</span>
+            </div>
+
+            <div class="social-btns">
+                <a href="#" class="btn-social btn-google">
+                    <i class='bx bxl-google'></i> Google
+                </a>
+                <a href="#" class="btn-social btn-facebook">
+                    <i class='bx bxl-facebook-circle'></i> Facebook
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        // Hàm ẩn hiện mật khẩu dùng chung
+        function togglePass(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bx-hide', 'bx-show');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bx-show', 'bx-hide');
+            }
+        }
+
+        // Xử lý đăng ký demo
+        function handleRegister(e) {
+            e.preventDefault();
+            const pass = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirmPassword').value;
+            const errorMsg = document.getElementById('registerError');
+
+            if (pass !== confirm) {
+                alert('Mật khẩu xác nhận không khớp!');
+                return;
+            }
+            
+            // Giả lập check lỗi
+            errorMsg.classList.remove('d-none');
+        }
+    </script>
+}
