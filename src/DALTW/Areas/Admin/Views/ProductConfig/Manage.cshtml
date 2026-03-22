@@ -1,0 +1,280 @@
+@{
+    ViewData["Title"] = "Quản lý Cấu hình Chi tiết";
+    Layout = "_AdminLayout";
+    var attributes = (IEnumerable<DALTW.Data.Models.ProductAttribute>)ViewBag.Attributes;
+    var units = (IEnumerable<DALTW.Data.Models.Unit>)ViewBag.Units;
+    var brands = (IEnumerable<DALTW.Data.Models.Brand>)ViewBag.Brands;
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold m-0 text-primary text-uppercase">Thiết lập tham số hệ thống</h4>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary rounded-pill px-4 btn-sm">
+            <i class="bx bx-left-arrow-alt me-1"></i> Quay lại Hub
+        </a>
+    </div>
+
+    <div class="nav-align-top mb-4">
+        <ul class="nav nav-pills mb-3" role="tablist" id="configTabs">
+            <li class="nav-item">
+                <button class="nav-link active rounded-pill" data-bs-toggle="tab" data-bs-target="#attr" type="button" role="tab"><i class="bx bx-list-check me-1"></i> Thuộc tính</button>
+            </li>
+            <li class="nav-item ms-2">
+                <button class="nav-link rounded-pill" data-bs-toggle="tab" data-bs-target="#unit" type="button" role="tab"><i class="bx bx-unite me-1"></i> Đơn vị tính</button>
+            </li>
+            <li class="nav-item ms-2">
+                <button class="nav-link rounded-pill" data-bs-toggle="tab" data-bs-target="#brand" type="button" role="tab"><i class="bx bx-badge-check me-1"></i> Thương hiệu</button>
+            </li>
+        </ul>
+        <div class="tab-content border-0 shadow-none p-0 bg-transparent">
+
+            <!-- TAB 1: THUỘC TÍNH (Size, Màu...) -->
+            <div class="tab-pane fade show active" id="attr" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="m-0 fw-bold">Danh sách Thuộc tính sản phẩm</h6>
+                    <button class="btn btn-primary btn-sm rounded-pill" onclick="openAttrModal()">+ Thêm thuộc tính</button>
+                </div>
+                <div class="row g-4">
+                    @foreach (var a in attributes)
+                    {
+                        <div class="col-md-4" id="attr-card-@a.AttributeId">
+                            <div class="card border shadow-sm h-100 rounded-3 overflow-hidden">
+                                <div class="card-header bg-light py-2 d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-dark">@a.AttributeName</span>
+                                    <div class="dropdown">
+                                        <button class="btn p-0" type="button" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item" href="javascript:void(0)" onclick="openAttrModal(@a.AttributeId, '@a.AttributeName')"><i class="bx bx-edit-alt me-1"></i> Sửa</a>
+                                            <a class="dropdown-item text-danger" href="javascript:void(0)" onclick="deleteAttr(@a.AttributeId)"><i class="bx bx-trash me-1"></i> Xóa</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body pt-3">
+                                    <div class="d-flex flex-wrap gap-1 mb-3" id="vals-@a.AttributeId">
+                                        @foreach (var v in a.AttributeValues)
+                                        {
+                                            <span class="badge bg-label-secondary d-flex align-items-center gap-1">
+                                                @v.Value
+                                                <i class="bx bx-x cursor-pointer text-danger" onclick="deleteVal(@v.ValueId, this)"></i>
+                                            </span>
+                                        }
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm" id="inp-@a.AttributeId" placeholder="Giá trị mới...">
+                                        <button class="btn btn-sm btn-primary" onclick="addVal(@a.AttributeId)"><i class="bx bx-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- TAB 2: ĐƠN VỊ TÍNH -->
+            <div class="tab-pane fade" id="unit" role="tabpanel">
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-header border-bottom py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 fw-bold">Danh sách Đơn vị tính</h6>
+                        <button class="btn btn-primary btn-sm rounded-pill" onclick="openUnitModal()">+ Thêm đơn vị</button>
+                    </div>
+                    <div class="table-responsive text-nowrap">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tên đơn vị</th>
+                                    <th>Ký hiệu</th>
+                                    <th class="text-end">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach(var u in units) {
+                                    <tr id="unit-row-@u.UnitId">
+                                        <td class="fw-bold">@u.UnitName</td>
+                                        <td><span class="badge bg-label-info">@u.Symbol</span></td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-icon btn-label-primary me-1" onclick="openUnitModal(@u.UnitId, '@u.UnitName', '@u.Symbol')"><i class="bx bx-edit-alt"></i></button>
+                                            <button class="btn btn-sm btn-icon btn-label-danger" onclick="deleteUnit(@u.UnitId)"><i class="bx bx-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: THƯƠNG HIỆU -->
+            <div class="tab-pane fade" id="brand" role="tabpanel">
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-header border-bottom py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 fw-bold">Danh sách Thương hiệu</h6>
+                        <button class="btn btn-primary btn-sm rounded-pill" onclick="openBrandModal()">+ Thêm thương hiệu</button>
+                    </div>
+                    <div class="card-body pt-4">
+                        <div class="row g-3">
+                            @foreach(var b in brands) {
+                                <div class="col-md-3" id="brand-card-@b.BrandId">
+                                    <div class="card border shadow-none h-100 p-3 text-center position-relative">
+                                        <div class="position-absolute top-0 end-0 p-2">
+                                            <button class="btn p-0 text-primary btn-sm me-1" onclick="openBrandModal(@b.BrandId, '@b.BrandName', '@b.Description')"><i class="bx bx-edit-alt"></i></button>
+                                            <button class="btn p-0 text-danger btn-sm" onclick="deleteBrand(@b.BrandId)"><i class="bx bx-trash"></i></button>
+                                        </div>
+                                        <h6 class="mb-1 fw-bold mt-2">@b.BrandName</h6>
+                                        <small class="text-muted d-block text-truncate">@(string.IsNullOrEmpty(b.Description) ? "Không có mô tả" : b.Description)</small>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Upsert Attribute -->
+<div class="modal fade" id="modalAttr" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content shadow-lg border-0 rounded-4">
+            <div class="modal-body p-4 text-center">
+                <h5 class="fw-bold mb-3" id="attrModalTitle">Thêm thuộc tính</h5>
+                <input type="hidden" id="attrIdInp">
+                <input type="text" id="attrNameInp" class="form-control rounded-3 mb-3" placeholder="Ví dụ: Màu sắc, Size...">
+                <button class="btn btn-primary w-100 rounded-pill" onclick="saveAttr()">Lưu dữ liệu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Upsert Unit -->
+<div class="modal fade" id="modalUnit" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content shadow-lg border-0 rounded-4">
+            <div class="modal-body p-4">
+                <h5 class="fw-bold mb-3 text-center" id="unitModalTitle">Thiết lập đơn vị</h5>
+                <input type="hidden" id="unitIdInp">
+                <div class="mb-3">
+                    <label class="form-label small text-uppercase fw-bold">Tên đơn vị</label>
+                    <input type="text" id="unitNameInp" class="form-control" placeholder="Ví dụ: Cái, Bộ...">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small text-uppercase fw-bold">Ký hiệu</label>
+                    <input type="text" id="unitSymbolInp" class="form-control" placeholder="Ví dụ: pc, set...">
+                </div>
+                <button class="btn btn-primary w-100 rounded-pill" onclick="saveUnit()">Lưu dữ liệu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Upsert Brand -->
+<div class="modal fade" id="modalBrand" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0 rounded-4">
+            <div class="modal-body p-4">
+                <h5 class="fw-bold mb-3 text-center" id="brandModalTitle">Thiết lập thương hiệu</h5>
+                <input type="hidden" id="brandIdInp">
+                <div class="mb-3">
+                    <label class="form-label small text-uppercase fw-bold">Tên thương hiệu</label>
+                    <input type="text" id="brandNameInp" class="form-control" placeholder="Ví dụ: Honda, Yamaha...">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small text-uppercase fw-bold">Mô tả ngắn</label>
+                    <textarea id="brandDescInp" class="form-control" rows="3" placeholder="Thông tin thêm..."></textarea>
+                </div>
+                <button class="btn btn-primary w-100 rounded-pill" onclick="saveBrand()">Lưu dữ liệu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            const hash = window.location.hash;
+            if (hash) {
+                const $targetTab = $(`button[data-bs-target="${hash}"]`);
+                if ($targetTab.length) $targetTab.tab('show');
+            }
+        });
+
+        // ATTRIBUTES
+        function openAttrModal(id = '', name = '') {
+            $('#attrIdInp').val(id);
+            $('#attrNameInp').val(name);
+            $('#attrModalTitle').text(id ? 'Cập nhật thuộc tính' : 'Thêm thuộc tính');
+            $('#modalAttr').modal('show');
+        }
+        function saveAttr() {
+            const id = $('#attrIdInp').val();
+            const name = $('#attrNameInp').val();
+            if(!name) return;
+            showLoader();
+            $.post('/Admin/ProductConfig/UpsertAttribute', { id: id, name: name }, function(res) {
+                hideLoader();
+                if(res.success) location.reload();
+            });     
+        }
+        function deleteAttr(id) {
+            DS.confirm({
+                title: 'Xác nhận xóa',
+                message: 'Xóa thuộc tính này sẽ xóa toàn bộ các giá trị đi kèm. Bạn chắc chứ?',
+                onConfirm: function() {
+                    showLoader();
+                    $.post('/Admin/ProductConfig/DeleteAttribute', { id: id }, function() { location.reload(); });
+                }
+            });
+        }
+        function addVal(id) {
+            const val = $(`#inp-${id}`).val();
+            if(!val) return;
+            showLoader();
+            $.post('/Admin/ProductConfig/AddValue', { attrId: id, value: val }, function() { location.reload(); });
+        }
+        function deleteVal(id, el) {
+            if(!confirm('Xóa giá trị này?')) return;
+            $.post('/Admin/ProductConfig/DeleteValue', { id: id }, function() { $(el).parent().remove(); });
+        }
+
+        // UNITS
+        function openUnitModal(id = '', name = '', symbol = '') {
+            $('#unitIdInp').val(id);
+            $('#unitNameInp').val(name);
+            $('#unitSymbolInp').val(symbol);
+            $('#unitModalTitle').text(id ? 'Cập nhật đơn vị' : 'Thêm đơn vị mới');
+            $('#modalUnit').modal('show');
+        }
+        function saveUnit() {
+            const data = { id: $('#unitIdInp').val(), name: $('#unitNameInp').val(), symbol: $('#unitSymbolInp').val() };
+            if(!data.name) return;
+            showLoader();
+            $.post('/Admin/ProductConfig/UpsertUnit', data, function() { location.reload(); });
+        }
+        function deleteUnit(id) {
+            if(!confirm('Bạn chắc chắn muốn xóa đơn vị này?')) return;
+            showLoader();
+            $.post('/Admin/ProductConfig/DeleteUnit', { id: id }, function() { location.reload(); });
+        }
+
+        // BRANDS
+        function openBrandModal(id = '', name = '', desc = '') {
+            $('#brandIdInp').val(id);
+            $('#brandNameInp').val(name);
+            $('#brandDescInp').val(desc);
+            $('#brandModalTitle').text(id ? 'Cập nhật thương hiệu' : 'Thêm thương hiệu mới');
+            $('#modalBrand').modal('show');
+        }
+        function saveBrand() {
+            const data = { id: $('#brandIdInp').val(), name: $('#brandNameInp').val(), description: $('#brandDescInp').val() };
+            if(!data.name) return;
+            showLoader();
+            $.post('/Admin/ProductConfig/UpsertBrand', data, function() { location.reload(); });
+        }
+        function deleteBrand(id) {
+            if(!confirm('Xóa thương hiệu này?')) return;
+            showLoader();
+            $.post('/Admin/ProductConfig/DeleteBrand', { id: id }, function() { location.reload(); });
+        }
+    </script>
+}

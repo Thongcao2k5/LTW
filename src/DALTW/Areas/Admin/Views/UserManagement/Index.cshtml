@@ -1,0 +1,145 @@
+@model IEnumerable<DALTW.Areas.Admin.Controllers.UserRolesViewModel>
+@{
+    ViewData["Title"] = "Quản lý Tài khoản & Phân quyền";
+    Layout = "_AdminLayout";
+    var allRoles = (List<string>)ViewBag.AllRoles;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold m-0 text-uppercase text-primary">Danh sách Tài khoản</h4>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover align-middle m-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Tên đăng nhập / Email</th>
+                    <th class="text-center">Quyền hạn (Roles)</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr id="user-row-@user.UserId">
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-circle me-3 bg-label-info text-info fw-bold shadow-sm d-flex justify-content-center align-items-center" style="width: 40px; height: 40px; border-radius: 50%;">
+                                    @user.UserName.Substring(0, 1).ToUpper()
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">@user.UserName</div>
+                                    <small class="text-muted">@user.Email</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            @if (user.Roles.Any())
+                            {
+                                @foreach (var role in user.Roles)
+                                {
+                                    var badgeClass = role == "Admin" ? "bg-label-danger" : (role == "Staff" ? "bg-label-primary" : "bg-label-success");
+                                    <span class="badge @badgeClass rounded-pill me-1">@role</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="badge bg-label-secondary rounded-pill">Chưa phân quyền</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-1">
+                                <button class="btn btn-sm btn-icon btn-label-primary" title="Đổi quyền" onclick="openRoleModal('@user.UserId', '@user.UserName', '@(user.Roles.FirstOrDefault())')">
+                                    <i class="bx bx-shield-quarter"></i>
+                                </button>
+                                <button class="btn btn-sm btn-icon btn-label-danger" title="Xóa tài khoản" onclick="deleteUser('@user.UserId', '@user.UserName')">
+                                    <i class="bx bx-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Update Role -->
+<div class="modal fade" id="roleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content shadow-lg border-0 rounded-4">
+            <div class="modal-header border-bottom p-4">
+                <h5 class="modal-title fw-bold">Phân quyền người dùng</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4 text-center">
+                <input type="hidden" id="userIdInp">
+                <div class="mb-3">
+                    <label class="form-label fw-bold small text-uppercase d-block mb-1">Tài khoản</label>
+                    <span id="userNameLabel" class="h6 fw-bold text-primary"></span>
+                </div>
+                <div>
+                    <label class="form-label fw-bold small text-uppercase">Chọn quyền mới</label>
+                    <select id="roleSelect" class="form-select border-primary shadow-none">
+                        <option value="">-- Thành viên thường --</option>
+                        <option value="Admin">Admin (Toàn quyền)</option>
+                        <option value="Staff">Staff (Nhân viên)</option>
+                        <option value="Customer">Customer (Khách hàng)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer border-top p-3 px-4 bg-light-subtle rounded-bottom-4">
+                <button class="btn btn-outline-secondary px-4 rounded-pill" data-bs-dismiss="modal">Hủy</button>
+                <button class="btn btn-primary px-4 rounded-pill" onclick="handleSaveRole()">Cập nhật ngay</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const roleModal = new bootstrap.Modal(document.getElementById('roleModal'));
+
+        function openRoleModal(id, name, currentRole) {
+            $('#userIdInp').val(id);
+            $('#userNameLabel').text(name);
+            $('#roleSelect').val(currentRole);
+            roleModal.show();
+        }
+
+        function handleSaveRole() {
+            const data = {
+                userId: $('#userIdInp').val(),
+                roleName: $('#roleSelect').val()
+            };
+            showLoader();
+            $.post('/Admin/UserManagement/UpdateRole', data, function(res) {
+                hideLoader();
+                if(res.success) {
+                    DS.showToast('Cập nhật quyền thành công!', 'success');
+                    location.reload();
+                }
+            });
+        }
+
+        function deleteUser(id, name) {
+            DS.confirm({
+                title: 'Xóa tài khoản',
+                message: `Bạn chắc chắn muốn xóa tài khoản <strong>${name}</strong>? Thao tác này không thể hoàn tác.`,
+                onConfirm: function() {
+                    showLoader();
+                    $.post('/Admin/UserManagement/DeleteUser', { userId: id }, function(res) {
+                        hideLoader();
+                        if(res.success) {
+                            DS.showToast('Đã xóa tài khoản', 'success');
+                            location.reload();
+                        } else {
+                            DS.showToast(res.message, 'error');
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}

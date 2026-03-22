@@ -1,0 +1,238 @@
+@model IEnumerable<DALTW.Data.Models.Promotion>
+@{
+    ViewData["Title"] = "Quản lý Khuyến mãi";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold m-0 text-uppercase text-primary">Chương trình Khuyến mãi</h4>
+    <div class="d-flex gap-2">
+        <button class="btn btn-outline-danger d-none" id="btnBulkDelete" onclick="handleBulkDelete()">
+            <i class="bx bx-trash me-1"></i>Xóa đã chọn (<span id="selectedCount">0</span>)
+        </button>
+        <button class="btn btn-primary px-4" onclick="openUpsertModal()">
+            <i class="bx bx-plus me-1"></i> Tạo khuyến mãi
+        </button>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover align-middle m-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 40px"><input class="form-check-input" type="checkbox" id="checkAll"></th>
+                    <th>Tên chương trình</th>
+                    <th class="text-center">Mức giảm</th>
+                    <th class="text-center">Thời gian áp dụng</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var now = DateTime.Now;
+                    string statusBadge;
+                    string statusText;
+
+                    if (!item.IsActive) { statusBadge = "bg-label-secondary"; statusText = "Tạm dừng"; }
+                    else if (now < item.StartDate) { statusBadge = "bg-label-info"; statusText = "Sắp diễn ra"; }
+                    else if (now > item.EndDate) { statusBadge = "bg-label-danger"; statusText = "Đã kết thúc"; }
+                    else { statusBadge = "bg-label-success"; statusText = "Đang diễn ra"; }
+
+                    <tr id="promo-row-@item.PromotionId">
+                        <td><input class="form-check-input row-checkbox" type="checkbox" value="@item.PromotionId"></td>
+                        <td>
+                            <div class="fw-bold text-dark">@item.PromotionName</div>
+                            <small class="text-muted">@item.Description</small>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-danger fs-6">-@item.DiscountPercentage.ToString("0")%</span>
+                        </td>
+                        <td class="text-center">
+                            <div class="small">Từ: <span class="fw-bold">@item.StartDate.ToString("dd/MM/yyyy")</span></div>
+                            <div class="small">Đến: <span class="fw-bold">@item.EndDate.ToString("dd/MM/yyyy")</span></div>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge @statusBadge rounded-pill">@statusText</span>
+                        </td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-1">
+                                <button class="btn btn-sm btn-icon btn-label-warning" title="Bật/Tắt" onclick="toggleStatus(@item.PromotionId)">
+                                    <i class="bx bx-power-off"></i>
+                                </button>
+                                <button class="btn btn-sm btn-icon btn-label-primary" onclick="openUpsertModal(@item.PromotionId, '@item.PromotionName', '@item.Description', @item.DiscountPercentage, '@item.StartDate.ToString("yyyy-MM-dd")', '@item.EndDate.ToString("yyyy-MM-dd")', @(item.IsActive ? "true" : "false"))">
+                                    <i class="bx bx-edit-alt"></i>
+                                </button>
+                                <button class="btn btn-sm btn-icon btn-label-danger" onclick="deletePromo(@item.PromotionId, '@item.PromotionName')">
+                                    <i class="bx bx-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Upsert Promotion -->
+<div class="modal fade" id="upsertModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0 rounded-4">
+            <div class="modal-header border-bottom p-4">
+                <h5 class="modal-title fw-bold" id="modalTitle">Thiết lập Khuyến mãi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="promoForm">
+                    <input type="hidden" id="promotionId">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Tên chương trình <span class="text-danger">*</span></label>
+                        <input type="text" id="promotionName" class="form-control" placeholder="Ví dụ: Giảm giá mùa Hè">
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-uppercase">Mức giảm (%) <span class="text-danger">*</span></label>
+                            <input type="number" id="discountPercentage" class="form-control" placeholder="0" min="0" max="100">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-uppercase">Trạng thái</label>
+                            <select id="isActive" class="form-select">
+                                <option value="true">Kích hoạt</option>
+                                <option value="false">Tạm dừng</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-uppercase">Ngày bắt đầu</label>
+                            <input type="date" id="startDate" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-uppercase">Ngày kết thúc</label>
+                            <input type="date" id="endDate" class="form-control">
+                        </div>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label fw-bold small text-uppercase">Mô tả ngắn</label>
+                        <textarea id="description" class="form-control" rows="3" placeholder="Chi tiết chương trình..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top p-3 px-4 bg-light-subtle rounded-bottom-4">
+                <button class="btn btn-outline-secondary px-4 rounded-pill" data-bs-dismiss="modal">Hủy</button>
+                <button class="btn btn-primary px-4 rounded-pill" onclick="handleSave()">Lưu dữ liệu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const upsertModal = new bootstrap.Modal(document.getElementById('upsertModal'));
+
+        $(document).ready(function() {
+            $('#checkAll').on('change', function() {
+                $('.row-checkbox').prop('checked', $(this).is(':checked'));
+                updateBulkDeleteButton();
+            });
+            $(document).on('change', '.row-checkbox', function() {
+                updateBulkDeleteButton();
+            });
+        });
+
+        function updateBulkDeleteButton() {
+            const count = $('.row-checkbox:checked').length;
+            $('#selectedCount').text(count);
+            if(count > 0) $('#btnBulkDelete').removeClass('d-none');
+            else $('#btnBulkDelete').addClass('d-none');
+        }
+
+        function openUpsertModal(id = 0, name = '', desc = '', discount = 0, start = '', end = '', active = true) {
+            $('#promotionId').val(id);
+            $('#promotionName').val(name);
+            $('#description').val(desc);
+            $('#discountPercentage').val(discount);
+            $('#startDate').val(start);
+            $('#endDate').val(end);
+            $('#isActive').val(active.toString());
+            $('#modalTitle').text(id ? 'Cập nhật khuyến mãi' : 'Tạo khuyến mãi mới');
+            upsertModal.show();
+        }
+
+        function handleSave() {
+            const data = {
+                PromotionId: $('#promotionId').val(),
+                PromotionName: $('#promotionName').val(),
+                Description: $('#description').val(),
+                DiscountPercentage: $('#discountPercentage').val(),
+                StartDate: $('#startDate').val(),
+                EndDate: $('#endDate').val(),
+                IsActive: $('#isActive').val() === 'true'
+            };
+
+            if(!data.PromotionName || !data.DiscountPercentage || !data.StartDate || !data.EndDate) { 
+                DS.showToast('Vui lòng điền đầy đủ các thông tin bắt buộc', 'warning'); 
+                return; 
+            }
+
+            showLoader();
+            $.post('/Admin/Promotion/Upsert', data, function(res) {
+                hideLoader();
+                if(res.success) {
+                    DS.showToast('Lưu thông tin thành công!', 'success');
+                    location.reload();
+                } else {
+                    DS.showToast(res.message, 'error');
+                }
+            });
+        }
+
+        function deletePromo(id, name) {
+            DS.confirm({
+                title: 'Xác nhận xóa',
+                message: `Bạn có chắc muốn xóa khuyến mãi "<strong>${name}</strong>"?`,
+                onConfirm: function() {
+                    showLoader();
+                    $.post('/Admin/Promotion/Delete', { id: id }, function(res) {
+                        hideLoader();
+                        if(res.success) {
+                            DS.showToast('Đã xóa thành công', 'success');
+                            location.reload();
+                        }
+                    });
+                }
+            });
+        }
+
+        function toggleStatus(id) {
+            $.post('/Admin/Promotion/ToggleStatus', { id: id }, function(res) {
+                if(res.success) {
+                    DS.showToast('Đã cập nhật trạng thái', 'success');
+                    location.reload();
+                }
+            });
+        }
+
+        function handleBulkDelete() {
+            const ids = [];
+            $('.row-checkbox:checked').each(function() { ids.push($(this).val()); });
+            DS.confirm({
+                title: 'Xóa hàng loạt',
+                message: `Bạn có chắc muốn xóa <strong>${ids.length}</strong> chương trình khuyến mãi đã chọn?`,
+                onConfirm: function() {
+                    showLoader();
+                    $.post('/Admin/Promotion/BulkDelete', { ids: ids }, function(res) {
+                        hideLoader();
+                        if(res.success) {
+                            DS.showToast('Xóa thành công!', 'success');
+                            location.reload();
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}

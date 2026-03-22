@@ -1,0 +1,75 @@
+@model IEnumerable<DALTW.Data.Models.InventoryTransaction>
+@{
+    ViewData["Title"] = "Lịch sử Tồn kho";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <a asp-action="Index" class="btn btn-icon btn-outline-secondary rounded-circle"><i class="bx bx-arrow-back"></i></a>
+        <h4 class="fw-bold m-0 text-uppercase text-primary">Lịch sử Nhập / Xuất kho</h4>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-outline-success" onclick="exportToExcel()">
+            <i class="bx bx-export me-1"></i>Xuất Excel
+        </button>
+    </div>
+</div>
+
+<div class="card overflow-hidden border-0 shadow-sm rounded-3">
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover align-middle m-0" id="historyTable">
+            <thead class="table-light">
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Loại giao dịch</th>
+                    <th>Sản phẩm</th>
+                    <th class="text-center">Số lượng (Gốc)</th>
+                    <th>Ghi chú</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-bold">@item.TransactionDate.ToString("dd/MM/yyyy")</div>
+                            <small class="text-muted">@item.TransactionDate.ToString("HH:mm")</small>
+                        </td>
+                        <td>
+                            @if (item.TransactionType == "IN")
+                            {
+                                <span class="badge bg-label-success rounded-pill"><i class="bx bx-down-arrow-circle me-1"></i>Nhập kho</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-label-warning rounded-pill"><i class="bx bx-up-arrow-circle me-1"></i>Xuất kho</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="fw-bold text-dark">@(item.ProductVariant?.Product?.ProductName ?? "N/A")</div>
+                            <small class="text-muted">@item.ProductVariant?.VariantName</small>
+                        </td>
+                        <td class="text-center">
+                            <span class="fw-bold @(item.TransactionType == "IN" ? "text-success" : "text-danger") fs-6">
+                                @(item.TransactionType == "IN" ? "+" : "-")@item.Quantity
+                            </span>
+                        </td>
+                        <td><small class="text-muted text-wrap" style="max-width: 250px; display: inline-block;">@item.Note</small></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        function exportToExcel() {
+            const table = document.getElementById("historyTable");
+            const wb = XLSX.utils.table_to_book(table, { sheet: "LichSu" });
+            XLSX.writeFile(wb, `Lich_Su_Ton_Kho.xlsx`);
+        }
+    </script>
+}

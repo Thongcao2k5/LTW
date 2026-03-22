@@ -1,0 +1,149 @@
+@model DALTW.Data.Models.Product
+
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Sản phẩm /</span> Chỉnh sửa</h4>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+        <input type="hidden" asp-for="ProductId" />
+        <div class="row">
+            <!-- CỘT TRÁI -->
+            <div class="col-xl-8">
+                <div class="card mb-4 border shadow-none">
+                    <div class="card-header bg-light py-2 fw-bold uppercase">Thông tin sản phẩm</div>
+                    <div class="card-body pt-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên sản phẩm</label>
+                            <input type="text" class="form-control" asp-for="ProductName" placeholder="..." />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Danh mục</label>
+                                <select class="form-select" asp-for="CategoryId" asp-items="@(new SelectList(ViewBag.Categories, "CategoryId", "CategoryName"))">
+                                    <option value="">-- Chọn --</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Thương hiệu</label>
+                                <select class="form-select" asp-for="BrandId" asp-items="@(new SelectList(ViewBag.Brands, "BrandId", "BrandName"))">
+                                    <option value="">-- Chọn --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Mô tả chi tiết</label>
+                            <textarea class="form-control" asp-for="Description" rows="5"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DANH SÁCH BIẾN THỂ ĐANG CÓ -->
+                <div class="card mb-4 border shadow-none">
+                    <div class="card-header bg-label-primary py-2 fw-bold uppercase text-primary">Danh sách biến thể</div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="small">Tên biến thể</th>
+                                    <th class="small">SKU</th>
+                                    <th class="small">Giá bán</th>
+                                    <th class="small">Tồn kho</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Variants.Count; i++)
+                                {
+                                    var v = Model.Variants.ElementAt(i);
+                                    <tr>
+                                        <td>
+                                            <input type="hidden" name="updatedVariants[@i].ProductVariantId" value="@v.ProductVariantId" />
+                                            <input type="text" name="updatedVariants[@i].VariantName" class="form-control form-control-sm border-0 bg-transparent fw-bold" value="@v.VariantName" />
+                                        </td>
+                                        <td><input type="text" name="updatedVariants[@i].SKU" class="form-control form-control-sm" value="@v.SKU" /></td>
+                                        <td><input type="number" name="updatedVariants[@i].Price" class="form-control form-control-sm text-end" value="@v.Price" /></td>
+                                        <td><input type="number" name="updatedVariants[@i].StockQuantity" class="form-control form-control-sm text-center" value="@v.StockQuantity" /></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI -->
+            <div class="col-xl-4">
+                <div class="card mb-4 border shadow-none">
+                    <div class="card-header bg-light py-2 fw-bold uppercase">Trạng thái & Hình ảnh</div>
+                    <div class="card-body pt-4">
+                        <div class="mb-4">
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" asp-for="IsActive">
+                                <label class="form-check-label fw-bold" asp-for="IsActive"> Đang kinh doanh</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" asp-for="IsFeatured">
+                                <label class="form-check-label fw-bold" asp-for="IsFeatured"> Sản phẩm nổi bật</label>
+                            </div>
+                        </div>
+
+                        <label class="form-label fw-bold">Hình ảnh hiện tại</label>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            @foreach (var img in Model.Images)
+                            {
+                                <div class="position-relative" style="width: 80px; height: 80px;">
+                                    <img src="@img.ImageUrl" class="img-thumbnail w-100 h-100 object-fit-cover shadow-sm">
+                                    <button type="button" class="btn btn-xs btn-danger position-absolute top-0 end-0 p-0" style="width:20px; height:20px;">×</button>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Thêm ảnh mới</label>
+                            <input type="file" class="form-control form-control-sm" name="NewImages" multiple accept="image/*" />
+                        </div>
+
+                        <hr />
+                        <button type="submit" class="btn btn-primary w-100 py-2 shadow-sm mb-2">
+                            <i class='bx bx-check-circle me-1'></i> CẬP NHẬT THAY ĐỔI
+                        </button>
+                        <button type="button" class="btn btn-outline-danger w-100 mb-2" onclick="handleDelete(@Model.ProductId)">
+                            <i class='bx bx-trash me-1'></i> Xóa sản phẩm
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary w-100">Hủy bỏ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function handleDelete(id) {
+            DS.confirm({
+                title: 'Xác nhận xóa',
+                message: 'Bạn có chắc chắn muốn xóa vĩnh viễn sản phẩm này? Thao tác này không thể hoàn tác.',
+                type: 'danger',
+                onConfirm: function() {
+                    showLoader();
+                    $.post('/Admin/Product/Delete/' + id, function(res) {
+                        hideLoader();
+                        if (res.success) {
+                            DS.showToast('Đã xóa sản phẩm thành công!', 'success');
+                            setTimeout(function() {
+                                window.location.href = '@Url.Action("Index", "Product")';
+                            }, 1000);
+                        } else {
+                            DS.showToast('Có lỗi xảy ra khi xóa sản phẩm.', 'error');
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}

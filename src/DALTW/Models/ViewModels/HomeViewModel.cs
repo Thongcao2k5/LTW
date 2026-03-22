@@ -1,0 +1,12 @@
+using DALTW.Business.DTOs;
+using System.Collections.Generic;
+
+namespace DALTW.Models.ViewModels
+{
+    public class HomeViewModel
+    {
+        public IEnumerable<ProductDto> FeaturedProducts { get; set; }
+        public IEnumerable<ProductDto> BestSellingProducts { get; set; }
+        public IEnumerable<ProductDto> NewProducts { get; set; }
+    }
+}

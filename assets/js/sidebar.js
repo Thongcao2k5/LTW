@@ -5,7 +5,7 @@ const sidebarHTML = `
         <span class="app-brand-logo demo">
           <i class='bx bxs-bolt-circle text-primary' style="font-size: 2rem;"></i>
         </span>
-        <span class="app-brand-text demo menu-text fw-bolder ms-2">MOTOSHOP</span>
+        <span class="app-brand-text demo menu-text fw-bolder ms-2">DALTW</span>
       </a>
 
       <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">

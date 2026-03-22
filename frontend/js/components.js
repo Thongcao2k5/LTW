@@ -10,7 +10,7 @@ const UI_COMPONENTS = {
             <div class="container d-flex justify-content-between align-items-center">
                 <div>
                     <span class="me-3"><i class='bx bx-phone'></i> 028 123 4567</span>
-                    <span><i class='bx bx-envelope'></i> support@motoshop.vn</span>
+                    <span><i class='bx bx-envelope'></i> support@DALTW.vn</span>
                 </div>
                 <div class="fw-bold text-danger d-none d-md-block">🔥 Miễn phí vận chuyển cho đơn hàng từ 500k</div>
             </div>
@@ -275,11 +275,11 @@ const UI_COMPONENTS = {
                     </a>
                 </div>
                 <div>
-                    <a href="mailto:support@motoshop.vn" class="text-decoration-none text-dark d-flex align-items-center">
+                    <a href="mailto:support@DALTW.vn" class="text-decoration-none text-dark d-flex align-items-center">
                         <i class='bx bx-envelope me-2 text-danger fs-4'></i>
                         <div>
                             <div class="small text-muted">Email hỗ trợ</div>
-                            <div class="fw-bold">support@motoshop.vn</div>
+                            <div class="fw-bold">support@DALTW.vn</div>
                         </div>
                     </a>
                 </div>
@@ -342,7 +342,7 @@ const UI_COMPONENTS = {
                         </li>
                         <li class="d-flex mb-3">
                             <i class='bx bx-envelope text-danger fs-4 me-3'></i>
-                            <span>support@motoshop.vn</span>
+                            <span>support@DALTW.vn</span>
                         </li>
                     </ul>
                 </div>

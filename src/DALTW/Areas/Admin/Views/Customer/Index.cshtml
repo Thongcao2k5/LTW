@@ -1,0 +1,138 @@
+@model IEnumerable<DALTW.Data.Models.Customer>
+@{
+    ViewData["Title"] = "Quản lý Khách hàng";
+    Layout = "_AdminLayout";
+}
+
+@section Styles {
+    <style>
+      .customer-avatar { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; border: 2px solid #fff; }
+      .customer-name { font-weight: 700; color: #32475c; font-size: 0.95rem; }
+      .contact-info { font-size: 0.8rem; color: #697a8d; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    </style>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold m-0 text-uppercase text-primary">Khách hàng hệ thống</h4>
+    <div class="d-flex gap-2">
+        <button class="btn btn-outline-danger d-none" id="btnBulkDelete" onclick="handleBulkDelete()">
+            <i class="bx bx-trash me-1"></i>Xóa đã chọn (<span id="selectedCount">0</span>)
+        </button>
+        <button class="btn btn-outline-success" onclick="exportToExcel()">
+            <i class="bx bx-export me-1"></i>Xuất danh sách
+        </button>
+    </div>
+</div>
+
+<div class="card overflow-hidden border-0 shadow-sm rounded-3">
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover align-middle m-0" id="customerTable">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 40px"><input class="form-check-input" type="checkbox" id="checkAll"></th>
+                    <th>Khách hàng</th>
+                    <th>Liên hệ</th>
+                    <th class="text-center">Ngày tham gia</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr id="customer-row-@item.CustomerId">
+                        <td><input class="form-check-input row-checkbox" type="checkbox" value="@item.CustomerId"></td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-circle me-3 bg-label-primary text-primary fw-bold shadow-sm d-flex justify-content-center align-items-center" style="width: 40px; height: 40px; border-radius: 50%;">
+                                    @(!string.IsNullOrEmpty(item.FullName) ? item.FullName.Substring(0, 1).ToUpper() : "U")
+                                </div>
+                                <div>
+                                    <div class="customer-name">@item.FullName</div>
+                                    <span class="badge bg-label-secondary mt-1" style="font-size: 10px">Thành viên</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="contact-info"><i class="bx bx-phone-call"></i> @(item.Phone ?? "Không có SĐT")</div>
+                            <div class="contact-info"><i class="bx bx-map"></i> @(item.Address ?? "Không có địa chỉ")</div>
+                        </td>
+                        <td class="text-center">@item.CreatedDate.ToString("dd/MM/yyyy")</td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-1">
+                                <button class="btn btn-sm btn-icon btn-label-danger" title="Xóa khách hàng" onclick="deleteCustomer(@item.CustomerId, '@item.FullName')">
+                                    <i class="bx bx-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#checkAll').on('change', function() {
+                $('.row-checkbox').prop('checked', $(this).is(':checked'));
+                updateBulkDeleteButton();
+            });
+            $(document).on('change', '.row-checkbox', function() {
+                updateBulkDeleteButton();
+            });
+        });
+
+        function updateBulkDeleteButton() {
+            const count = $('.row-checkbox:checked').length;
+            $('#selectedCount').text(count);
+            if(count > 0) $('#btnBulkDelete').removeClass('d-none');
+            else $('#btnBulkDelete').addClass('d-none');
+        }
+
+        function deleteCustomer(id, name) {
+            DS.confirm({
+                title: 'Xóa khách hàng',
+                message: `Bạn có chắc chắn muốn xóa khách hàng "<strong>${name}</strong>"? Các đơn hàng liên quan có thể bị ảnh hưởng.`,
+                onConfirm: function() {
+                    showLoader();
+                    $.post('/Admin/Customer/Delete', { id: id }, function(res) {
+                        hideLoader();
+                        if(res.success) {
+                            DS.showToast('Đã xóa khách hàng', 'success');
+                            location.reload();
+                        } else {
+                            DS.showToast('Có lỗi xảy ra', 'error');
+                        }
+                    });
+                }
+            });
+        }
+
+        function handleBulkDelete() {
+            const ids = [];
+            $('.row-checkbox:checked').each(function() { ids.push($(this).val()); });
+            DS.confirm({
+                title: 'Xóa hàng loạt',
+                message: `Bạn chắc chắn muốn xóa <strong>${ids.length}</strong> khách hàng đã chọn?`,
+                onConfirm: function() {
+                    showLoader();
+                    $.post('/Admin/Customer/BulkDelete', { ids: ids }, function(res) {
+                        hideLoader();
+                        if(res.success) {
+                            DS.showToast('Xóa thành công!', 'success');
+                            location.reload();
+                        }
+                    });
+                }
+            });
+        }
+
+        function exportToExcel() {
+            const table = document.getElementById("customerTable");
+            const wb = XLSX.utils.table_to_book(table, { sheet: "KhachHang" });
+            XLSX.writeFile(wb, `Danh_Sach_Khach_Hang.xlsx`);
+        }
+    </script>
+}

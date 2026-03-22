@@ -1,5 +1,5 @@
 /**
- * UI Interaction System - MotoShop Admin
+ * UI Interaction System - DALTW Admin
  */
 
 const UI = {
